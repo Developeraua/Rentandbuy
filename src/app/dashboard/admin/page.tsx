@@ -85,7 +85,7 @@ export default function AdminDashboard() {
   const renewListing = async (l: any) => {
     const r = await fetch(`/api/listings/${l.id}/renew`, { method: "POST" });
     const d = await r.json();
-    setMsg(r.ok ? `âœ“ ${l.listingCode || `#${l.id}`} renewed â€” ${d.message}` : d.error || "Renew failed");
+    setMsg(r.ok ? `âœ“ ${l.listingCode || `#${l.id}`} renewed  - ” ${d.message}` : d.error || "Renew failed");
     load();
   };
   const setBooking = async (id: number, patch: any) => { await fetch("/api/bookings", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, ...patch }) }); load(); };
@@ -95,7 +95,7 @@ export default function AdminDashboard() {
   const saveSettings = async (e: React.FormEvent) => {
     e.preventDefault();
     const r = await fetch("/api/settings", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(settings) });
-    if (r.ok) setMsg("âœ“ Site settings saved â€” fees, emails & social links updated everywhere.");
+    if (r.ok) setMsg("âœ“ Site settings saved  - ” fees, emails & social links updated everywhere.");
   };
   async function loadFounderPhoto() {
     try { const d = await fetch("/api/founder-photo").then(r => r.json()); setFounderPhoto(d.photo || ""); } catch {}
@@ -110,7 +110,7 @@ export default function AdminDashboard() {
     setFpSaving(true);
     const r = await fetch("/api/founder-photo", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ photo: founderPhoto }) });
     const d = await r.json();
-    setMsg(r.ok ? "âœ“ Founder photo saved â€” it now shows on the About page and Meet the Admin." : d.error || "Save failed");
+    setMsg(r.ok ? "âœ“ Founder photo saved  - ” it now shows on the About page and Meet the Admin." : d.error || "Save failed");
     setFpSaving(false);
   };
   const onPartnerFile = (fl: FileList | null) => {
@@ -123,7 +123,7 @@ export default function AdminDashboard() {
     e.preventDefault(); setPSaving(true);
     const r = await fetch("/api/partners", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(pForm) });
     const d = await r.json();
-    setMsg(r.ok ? "âœ“ Partner logo uploaded â€” it now appears above the footer." : d.error || "Upload failed");
+    setMsg(r.ok ? "âœ“ Partner logo uploaded  - ” it now appears above the footer." : d.error || "Upload failed");
     if (r.ok) setPForm({ name: "", note: "", imageUrl: "" });
     setPSaving(false); load();
   };
@@ -147,7 +147,7 @@ export default function AdminDashboard() {
       <div className="max-w-7xl mx-auto px-4 py-8">
         <p className="text-[#1E40AF] font-black tracking-widest text-xs">SUPER ADMIN DASHBOARD</p>
         <h1 className="font-display font-black text-3xl text-[#0F172A] mt-1">Full control, Aliyu Usman</h1>
-        <p className="text-sm text-slate-700">Users, vendors, listings, requests, payments, content & database â€” everything, in one place.</p>
+        <p className="text-sm text-slate-700">Users, vendors, listings, requests, payments, content & database  - ” everything, in one place.</p>
         {msg && <p className="mt-4 bg-emerald-50 border border-emerald-200 text-emerald-700 font-semibold text-sm rounded-2xl px-4 py-3">{msg}</p>}
 
         <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 mt-7">
@@ -168,11 +168,11 @@ export default function AdminDashboard() {
               <div className="bg-[#E6F0FF]/70 rounded-3xl p-6">
                 <h3 className="font-display font-bold text-[#0F172A]">Platform at a glance</h3>
                 <ul className="mt-3 space-y-2 text-sm text-slate-800 font-medium">
-                  <li>â€¢ {users.filter((u: any) => u.role === "end_user").length} End Users â€¢ {users.filter((u: any) => u.role === "vendor").length} Vendors â€¢ {users.filter((u: any) => u.status === "suspended").length} Suspended</li>
-                  <li>â€¢ {listings.filter((l: any) => l.category === "accommodation").length} Accommodations â€¢ {listings.filter((l: any) => l.category === "property").length} Properties â€¢ {listings.filter((l: any) => l.category === "product").length} Products</li>
-                  <li>â€¢ {bookings.length} booking requests ({bookings.filter((b: any) => b.status === "new").length} new, {bookings.filter((b: any) => b.status === "contacted").length} contacted, {bookings.filter((b: any) => b.status === "closed").length} closed)</li>
-                  <li>â€¢ {messages.filter((m: any) => !m.isRead).length} unread contact messages</li>
-                  <li>â€¢ {payments.filter((p: any) => p.status === "verified").length} verified payments â€¢ {payments.filter((p: any) => p.status === "pending").length} pending</li>
+                  <li> - ¢ {users.filter((u: any) => u.role === "end_user").length} End Users  - ¢ {users.filter((u: any) => u.role === "vendor").length} Vendors  - ¢ {users.filter((u: any) => u.status === "suspended").length} Suspended</li>
+                  <li> - ¢ {listings.filter((l: any) => l.category === "accommodation").length} Accommodations  - ¢ {listings.filter((l: any) => l.category === "property").length} Properties  - ¢ {listings.filter((l: any) => l.category === "product").length} Products</li>
+                  <li> - ¢ {bookings.length} booking requests ({bookings.filter((b: any) => b.status === "new").length} new, {bookings.filter((b: any) => b.status === "contacted").length} contacted, {bookings.filter((b: any) => b.status === "closed").length} closed)</li>
+                  <li> - ¢ {messages.filter((m: any) => !m.isRead).length} unread contact messages</li>
+                  <li> - ¢ {payments.filter((p: any) => p.status === "verified").length} verified payments  - ¢ {payments.filter((p: any) => p.status === "pending").length} pending</li>
                 </ul>
               </div>
               <div className="grid gap-3">
@@ -190,8 +190,8 @@ export default function AdminDashboard() {
                 <div key={u.id} className="flex flex-wrap items-center gap-3 border-2 border-[#E6F0FF] rounded-2xl p-4">
                   <span className="w-11 h-11 rounded-full bg-[#1E40AF] text-white grid place-items-center font-black">{u.name?.[0]}</span>
                   <div className="grow min-w-[200px]">
-                    <p className="font-bold text-[#1E40AF]">{u.name} {u.company ? <span className="text-slate-600 font-semibold text-xs">â€¢ {u.company}</span> : null}</p>
-                    <p className="text-xs text-slate-700">{u.email} â€¢ {u.phone}{u.serviceType ? ` â€¢ ${u.serviceType}` : ""}</p>
+                    <p className="font-bold text-[#1E40AF]">{u.name} {u.company ? <span className="text-slate-600 font-semibold text-xs"> - ¢ {u.company}</span> : null}</p>
+                    <p className="text-xs text-slate-700">{u.email}  - ¢ {u.phone}{u.serviceType ? `  - ¢ ${u.serviceType}` : ""}</p>
                   </div>
                   <span className={`text-[11px] font-black px-2.5 py-1 rounded-full ${roleBadge(u.role)}`}>{u.role.replace("_", " ").toUpperCase()}</span>
                   <span className={`text-[11px] font-black px-2.5 py-1 rounded-full ${u.status === "active" ? "bg-emerald-100 text-emerald-700" : u.status === "suspended" ? "bg-red-100 text-red-700" : "bg-amber-100 text-amber-700"}`}>{u.status.toUpperCase()}</span>
@@ -222,7 +222,7 @@ export default function AdminDashboard() {
                 return (
                 <div key={l.id} className={`flex flex-wrap items-center gap-3 border-2 rounded-2xl p-3.5 ${ex.state === "expired" ? "border-red-300 bg-red-50/60" : ex.state === "soon" ? "border-amber-300 bg-amber-50/60" : "border-[#E6F0FF]"}`}>
                   <img loading="lazy" decoding="async" src={l.mediaUrls?.[0]} alt="" className="w-16 h-16 rounded-xl object-cover bg-[#E6F0FF]" />
-                  <div className="grow min-w-[200px]"><Link href={`/listings/${l.id}`} className="font-bold text-[#1E40AF] hover:underline">{l.nameType}</Link><p className="text-xs text-slate-700 capitalize">{l.listingCode && <span className="font-black text-[#0F172A] not-italic">{l.listingCode} â€¢ </span>}{l.category} â€¢ {l.location} â€¢ by {l.uploaderIsAdmin ? "Super Admin" : (l.vendorName || `#${l.vendorId}`)}</p></div>
+                  <div className="grow min-w-[200px]"><Link href={`/listings/${l.id}`} className="font-bold text-[#1E40AF] hover:underline">{l.nameType}</Link><p className="text-xs text-slate-700 capitalize">{l.listingCode && <span className="font-black text-[#0F172A] not-italic">{l.listingCode}  - ¢ </span>}{l.category}  - ¢ {l.location}  - ¢ by {l.uploaderIsAdmin ? "Super Admin" : (l.vendorName || `#${l.vendorId}`)}</p></div>
                   <p className="price">{naira(l.price)}</p>
                   {/* Expiry badge: Expires in X days / Expiring soon / Expired / No expiry */}
                   <span className={`text-[11px] font-black px-2.5 py-1 rounded-full whitespace-nowrap ${ex.badge}`}>
@@ -242,9 +242,9 @@ export default function AdminDashboard() {
             <div className="grid gap-3">
               {bookings.length === 0 ? <p className="text-center text-slate-700 py-10">No booking requests yet.</p> : bookings.map((b: any) => (
                 <div key={b.id} className={`border-2 rounded-2xl p-4 ${b.isRead ? "border-[#E6F0FF]" : "border-[#1E40AF]/40 bg-[#E6F0FF]/50"}`}>
-                  <div className="flex flex-wrap justify-between gap-2"><p className="font-bold text-[#1E40AF]">{b.name} <span className="text-xs text-slate-600 font-semibold">â€¢ {b.type} â€¢ {new Date(b.createdAt).toLocaleString("en-NG")}</span></p><span className={`text-[11px] font-black px-2.5 py-1 rounded-full ${b.status === "new" ? "bg-[#1E40AF] text-white" : b.status === "contacted" ? "bg-amber-400 text-amber-950" : "bg-emerald-500 text-white"}`}>{b.status.toUpperCase()}</span></div>
+                  <div className="flex flex-wrap justify-between gap-2"><p className="font-bold text-[#1E40AF]">{b.name} <span className="text-xs text-slate-600 font-semibold"> - ¢ {b.type}  - ¢ {new Date(b.createdAt).toLocaleString("en-NG")}</span></p><span className={`text-[11px] font-black px-2.5 py-1 rounded-full ${b.status === "new" ? "bg-[#1E40AF] text-white" : b.status === "contacted" ? "bg-amber-400 text-amber-950" : "bg-emerald-500 text-white"}`}>{b.status.toUpperCase()}</span></div>
                   <p className="text-sm text-slate-800 mt-1">{b.description}</p>
-                  <p className="text-xs text-slate-700 mt-1 font-medium">{b.location ? `ðŸ“ ${b.location} â€¢ ` : ""}{Number(b.priceMax) ? `${naira(b.priceMin)} â€“ ${naira(b.priceMax)}` : ""}</p>
+                  <p className="text-xs text-slate-700 mt-1 font-medium">{b.location ? `ðŸ“ ${b.location}  - ¢ ` : ""}{Number(b.priceMax) ? `${naira(b.priceMin)}  - “ ${naira(b.priceMax)}` : ""}</p>
                   <div className="flex flex-wrap gap-2 mt-3">
                     {!b.isRead && <button onClick={() => setBooking(b.id, { isRead: true })} className="flex items-center gap-1 text-xs font-bold bg-white border-2 border-[#E6F0FF] text-[#1E40AF] px-3 py-2 rounded-full"><MailOpen size={14} /> Mark read</button>}
                     <button onClick={() => setBooking(b.id, { status: "contacted", isRead: true })} className="text-xs font-bold bg-amber-400 text-amber-950 px-3 py-2 rounded-full">Mark Contacted</button>
@@ -258,9 +258,9 @@ export default function AdminDashboard() {
 
           {tab === "messages" && (
             <div className="grid gap-3">
-              {messages.length === 0 ? <p className="text-center text-slate-700 py-10">No messages yet â€” the homepage & contact forms save here (and email rentandbuysite@gmail.com).</p> : messages.map((m: any) => (
+              {messages.length === 0 ? <p className="text-center text-slate-700 py-10">No messages yet  - ” the homepage & contact forms save here (and email rentandbuysite@gmail.com).</p> : messages.map((m: any) => (
                 <div key={m.id} className={`border-2 rounded-2xl p-4 ${m.isRead ? "border-[#E6F0FF]" : "border-[#1E40AF]/40 bg-[#E6F0FF]/50"}`}>
-                  <p className="font-bold text-[#1E40AF]">{m.name} {m.subject ? <span className="text-slate-600 font-semibold text-xs">â€¢ {m.subject}</span> : null} <span className="text-xs text-slate-600">â€¢ {new Date(m.createdAt).toLocaleString("en-NG")}</span></p>
+                  <p className="font-bold text-[#1E40AF]">{m.name} {m.subject ? <span className="text-slate-600 font-semibold text-xs"> - ¢ {m.subject}</span> : null} <span className="text-xs text-slate-600"> - ¢ {new Date(m.createdAt).toLocaleString("en-NG")}</span></p>
                   <p className="text-sm text-slate-800 mt-1">{m.message}</p>
                   <p className="text-xs text-slate-700 mt-1">{m.tel ? `ðŸ“ž ${m.tel} ` : ""}{m.email ? `âœ‰ ${m.email}` : ""}</p>
                   <div className="flex gap-2 mt-3">
@@ -277,10 +277,10 @@ export default function AdminDashboard() {
               {payments.length === 0 ? <p className="text-center text-slate-700 py-10">No payments yet.</p> : (
                 <table className="w-full text-sm min-w-[700px]">
                   <thead><tr className="text-left text-[#1E40AF] border-b-2 border-[#E6F0FF]">{["Reference", "User", "Purpose", "Listing", "Amount", "Gateway", "Status"].map(h => <th key={h} className="py-3 px-2 font-black text-xs">{h}</th>)}</tr></thead>
-                  <tbody>{payments.map((p: any) => <tr key={p.id} className="border-b border-[#E6F0FF]/70"><td className="py-3 px-2 font-mono text-xs">{p.reference}</td><td className="py-3 px-2">#{p.userId}</td><td className="py-3 px-2 font-semibold capitalize">{p.purpose.replace(/_/g, " ")}</td><td className="py-3 px-2">{p.listingId ? `#${p.listingId}` : "â€”"}</td><td className="py-3 px-2 font-black text-[#1E40AF]">{naira(p.amount)}</td><td className="py-3 px-2 text-slate-700">{p.gateway}</td><td className="py-3 px-2"><span className={`text-[11px] font-black px-2.5 py-1 rounded-full ${p.status === "verified" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>{p.status.toUpperCase()}</span></td></tr>)}</tbody>
+                  <tbody>{payments.map((p: any) => <tr key={p.id} className="border-b border-[#E6F0FF]/70"><td className="py-3 px-2 font-mono text-xs">{p.reference}</td><td className="py-3 px-2">#{p.userId}</td><td className="py-3 px-2 font-semibold capitalize">{p.purpose.replace(/_/g, " ")}</td><td className="py-3 px-2">{p.listingId ? `#${p.listingId}` : " - ”"}</td><td className="py-3 px-2 font-black text-[#1E40AF]">{naira(p.amount)}</td><td className="py-3 px-2 text-slate-700">{p.gateway}</td><td className="py-3 px-2"><span className={`text-[11px] font-black px-2.5 py-1 rounded-full ${p.status === "verified" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>{p.status.toUpperCase()}</span></td></tr>)}</tbody>
                 </table>
               )}
-              <p className="text-xs text-slate-600 mt-3">Total verified revenue: <b className="text-[#1E40AF]">{naira(verifiedRevenue)}</b> â€¢ Unlock fee currently {naira(Number(settings.unlock_fee || 1000))} â€¢ Vendor upload fee {naira(Number(settings.vendor_upload_fee || 1000))}</p>
+              <p className="text-xs text-slate-600 mt-3">Total verified revenue: <b className="text-[#1E40AF]">{naira(verifiedRevenue)}</b>  - ¢ Unlock fee currently {naira(Number(settings.unlock_fee || 1000))}  - ¢ Vendor upload fee {naira(Number(settings.vendor_upload_fee || 1000))}</p>
             </div>
           )}
 
@@ -288,21 +288,21 @@ export default function AdminDashboard() {
             <div className="grid gap-6 max-w-3xl">
               <div className="bg-[#E6F0FF]/70 rounded-3xl p-5">
                 <h3 className="font-display font-bold text-[#0F172A] flex items-center gap-2"><ImagePlus size={19} className="text-[#1E40AF]" /> Upload a Company Partner Logo</h3>
-                <p className="text-xs text-slate-700 mt-1">The logo appears in the â€œOur Company Partnersâ€ section above the footer, shown at 50px. Upload the exact picture file (PNG/JPG) or paste an image URL â€” it is stored as-is, unedited.</p>
+                <p className="text-xs text-slate-700 mt-1">The logo appears in the "Our Company Partners -  section above the footer, shown at 50px. Upload the exact picture file (PNG/JPG) or paste an image URL  - ” it is stored as-is, unedited.</p>
                 <form onSubmit={savePartner} className="grid gap-3 mt-4">
                   <div className="grid sm:grid-cols-2 gap-3">
                     <input required className={inp} placeholder="Company name *" value={pForm.name} onChange={e => setPForm({ ...pForm, name: e.target.value })} />
-                    <input className={inp} placeholder="Note (e.g. Fashion & tailoring â€” Bauchi)" value={pForm.note} onChange={e => setPForm({ ...pForm, note: e.target.value })} />
+                    <input className={inp} placeholder="Note (e.g. Fashion & tailoring  - ” Bauchi)" value={pForm.note} onChange={e => setPForm({ ...pForm, note: e.target.value })} />
                   </div>
                   <input type="file" accept="image/*" onChange={e => onPartnerFile(e.target.files)} className="text-sm w-full" />
-                  <div className="flex items-center gap-2 bg-white rounded-xl px-3 border-2 border-[#E6F0FF]"><Link2 size={15} className="text-[#1E40AF] shrink-0" /><input value={pForm.imageUrl.startsWith("data:") ? "" : pForm.imageUrl} onChange={e => setPForm({ ...pForm, imageUrl: e.target.value })} placeholder="â€¦or paste an image URL" className="outline-none py-2.5 text-sm w-full" /></div>
+                  <div className="flex items-center gap-2 bg-white rounded-xl px-3 border-2 border-[#E6F0FF]"><Link2 size={15} className="text-[#1E40AF] shrink-0" /><input value={pForm.imageUrl.startsWith("data:") ? "" : pForm.imageUrl} onChange={e => setPForm({ ...pForm, imageUrl: e.target.value })} placeholder=" - ¦or paste an image URL" className="outline-none py-2.5 text-sm w-full" /></div>
                   {pForm.imageUrl && <div className="bg-white rounded-2xl border-2 border-[#E6F0FF] p-4 text-center"><img loading="lazy" decoding="async" src={pForm.imageUrl} alt="Preview" className="mx-auto h-[50px] w-auto object-contain" /><p className="text-[11px] text-slate-500 mt-2">Preview at 50px (exact size shown on the site)</p></div>}
                   <button disabled={pSaving} className="bg-[#1E40AF] hover:bg-[#2563EB] text-white font-black rounded-full py-3.5 w-fit px-8 disabled:opacity-60">{pSaving ? "Uploading..." : "Upload Partner Logo"}</button>
                 </form>
               </div>
               <div>
                 <h3 className="font-display font-bold text-[#0F172A] mb-3">Current Partners ({partners.length})</h3>
-                {partners.length === 0 ? <p className="text-sm text-slate-700 bg-[#E6F0FF]/50 rounded-2xl p-4">No uploaded partners yet â€” the site currently shows the two default brand marks. Upload the first logo above.</p> : (
+                {partners.length === 0 ? <p className="text-sm text-slate-700 bg-[#E6F0FF]/50 rounded-2xl p-4">No uploaded partners yet  - ” the site currently shows the two default brand marks. Upload the first logo above.</p> : (
                   <div className="grid gap-3">
                     {partners.map((p: any) => (
                       <div key={p.id} className="flex flex-wrap items-center gap-3 border-2 border-[#E6F0FF] rounded-2xl p-3.5">
@@ -320,20 +320,20 @@ export default function AdminDashboard() {
           {tab === "settings" && (
             <form onSubmit={saveSettings} className="grid gap-5 max-w-2xl">
               <div className="bg-[#E6F0FF]/70 rounded-3xl p-5 grid gap-3">
-                <h3 className="font-display font-bold text-[#0F172A]">Service Fees (â‚¦) â€” admin-configurable</h3>
+                <h3 className="font-display font-bold text-[#0F172A]">Service Fees (₦)  - ” admin-configurable</h3>
                 <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   <label className="text-sm font-bold text-[#1E40AF]">Accommodation / Property unlock fee<input type="number" className={inp + " mt-1"} value={settings.unlock_fee || ""} onChange={e => setSettings({ ...settings, unlock_fee: e.target.value })} /></label>
                   <label className="text-sm font-bold text-[#1E40AF]">Product unlock fee<input type="number" className={inp + " mt-1"} value={settings.product_unlock_fee || ""} onChange={e => setSettings({ ...settings, product_unlock_fee: e.target.value })} /></label>
                   <label className="text-sm font-bold text-[#1E40AF]">Vendor upload fee (per listing)<input type="number" className={inp + " mt-1"} value={settings.vendor_upload_fee || ""} onChange={e => setSettings({ ...settings, vendor_upload_fee: e.target.value })} /></label>
                   <label className="text-sm font-bold text-[#1E40AF]">Booking request fee<input type="number" className={inp + " mt-1"} value={settings.booking_fee || ""} onChange={e => setSettings({ ...settings, booking_fee: e.target.value })} /></label>
                 </div>
-                <p className="text-xs text-slate-700">Service fees: â‚¦1,000 to unlock an accommodation/property, â‚¦200 to unlock a product's vendor phone, â‚¦1,000 vendor upload per listing, and â‚¦2,000 booking fee before a request is submitted. All are admin-configurable and apply instantly to new payments.</p>
+                <p className="text-xs text-slate-700">Service fees: ₦1,000 to unlock an accommodation/property, ₦200 to unlock a product's vendor phone, ₦1,000 vendor upload per listing, and ₦2,000 booking fee before a request is submitted. All are admin-configurable and apply instantly to new payments.</p>
               </div>
               <div id="founder-photo" className="bg-[#E6F0FF]/70 rounded-3xl p-5 grid gap-3 scroll-mt-24">
                 <h3 className="font-display font-bold text-[#0F172A] flex items-center gap-2"><ImagePlus size={19} className="text-[#1E40AF]" /> Founder Photo (Aliyu Usman)</h3>
-                <p className="text-xs text-slate-700">Upload the founder's photograph â€” it appears on the About page founder card and the â€œMeet the Adminâ€ modal, stored exactly as uploaded.</p>
+                <p className="text-xs text-slate-700">Upload the founder's photograph  - ” it appears on the About page founder card and the "Meet the Admin -  modal, stored exactly as uploaded.</p>
                 <input type="file" accept="image/*" onChange={e => onFounderFile(e.target.files)} className="text-sm w-full" />
-                <div className="flex items-center gap-2 bg-white rounded-xl px-3 border-2 border-[#E6F0FF]"><Link2 size={15} className="text-[#1E40AF] shrink-0" /><input value={founderPhoto.startsWith("data:") ? "" : founderPhoto} onChange={e => setFounderPhoto(e.target.value)} placeholder="â€¦or paste a photo URL" className="outline-none py-2.5 text-sm w-full" /></div>
+                <div className="flex items-center gap-2 bg-white rounded-xl px-3 border-2 border-[#E6F0FF]"><Link2 size={15} className="text-[#1E40AF] shrink-0" /><input value={founderPhoto.startsWith("data:") ? "" : founderPhoto} onChange={e => setFounderPhoto(e.target.value)} placeholder=" - ¦or paste a photo URL" className="outline-none py-2.5 text-sm w-full" /></div>
                 {founderPhoto && (
                   <div className="flex items-center gap-4 bg-white rounded-2xl border-2 border-[#E6F0FF] p-4">
                     <img loading="lazy" decoding="async" src={founderPhoto} alt="Founder preview" className="w-20 h-24 rounded-xl object-cover object-top border border-[#E6F0FF]" />
@@ -367,7 +367,7 @@ export default function AdminDashboard() {
             <div className="grid gap-5 max-w-2xl">
               <div className="bg-[#0F172A] text-white rounded-3xl p-6">
                 <h3 className="font-display font-black text-xl">Full database access</h3>
-                <p className="text-white/75 text-sm mt-1.5 leading-relaxed">Super Admin can view, export, edit and delete all records â€” users, listings (including featured toggle & delete), booking requests, messages and payments are all manageable in the tabs above.</p>
+                <p className="text-white/75 text-sm mt-1.5 leading-relaxed">Super Admin can view, export, edit and delete all records  - ” users, listings (including featured toggle & delete), booking requests, messages and payments are all manageable in the tabs above.</p>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 text-center">
                   {[["Users", users.length], ["Listings", listings.length], ["Payments", payments.length], ["Messages", messages.length]].map(([l, v]: any) => <div key={l} className="bg-white/10 rounded-2xl py-3"><p className="font-black text-xl">{v}</p><p className="text-[11px] text-white/90 font-bold">{l}</p></div>)}
                 </div>

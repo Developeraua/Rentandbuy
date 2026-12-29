@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Lock, Loader2, ShieldCheck } from "lucide-react";
@@ -24,7 +24,7 @@ export default function PayButton({ listingId, purpose, amount, label, user, onP
     <div>
       <button type="button" onClick={start} disabled={busy} className={className || "flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-60"}>
         {busy ? <Loader2 className="h-5 w-5 animate-spin" /> : <Lock className="h-5 w-5" />}
-        {busy ? "Redirecting to Paystack..." : label + " - " + naira(amount)}
+        {busy ? "Redirecting to Paystack..." : (label.includes("\u20A6") ? label : label + " - " + naira(amount))}
       </button>
       <p className="mt-2 flex items-center justify-center gap-1 text-center text-xs text-slate-500"><ShieldCheck className="h-3.5 w-3.5 text-green-600" /> Secured by Paystack</p>
       {err && <p className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{err}</p>}

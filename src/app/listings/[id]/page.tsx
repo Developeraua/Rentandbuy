@@ -125,7 +125,7 @@ export default async function ListingDetail({ params }: { params: Promise<{ id: 
                     <p className="text-sm font-bold text-[#1E40AF] flex items-center gap-2"><Lock size={16} className="text-[#1E40AF]" /> {isProduct ? "Vendor details & phone locked" : "Uploader profile, direct phone & media locked"}</p>
                     <p className="text-xs text-slate-700 leading-relaxed">One verified service fee of <b>{naira(unlockFee)}</b> unlocks this listing for your account — forever, on every device you sign in with. Every detail of this post's uploader (name, company and phone) is totally hidden until payment is verified.</p>
                     <PayButton listingId={l.id} purpose="listing_unlock" amount={unlockFee} label={`Unlock for ${naira(unlockFee)}`} user={user ? { id: user.id } : null} className="cta-text w-full inline-flex items-center justify-center gap-2 bg-[#1E40AF] hover:bg-[#2563EB] text-white font-bold px-6 py-4 rounded-full shadow-lg shadow-blue-800/30" />
-                    {!user && <p className="text-[11px] text-center text-slate-600">You'll be asked to sign in first — then you'll return right here to pay.</p>}
+                    {!user && <p className="text-[11px] text-center text-slate-600">You'll be asked to Pay securely with card or transfer. No account needed.</p>}
                   </div>
                 )}
                 <Link href={user ? "/booking" : "/signin?redirect=/booking"} className="mt-3 flex items-center justify-center gap-2 border-2 border-[#1E40AF] text-[#1E40AF] hover:bg-[#E6F0FF] font-bold rounded-full py-3 text-sm w-full">Make a Booking Request</Link>

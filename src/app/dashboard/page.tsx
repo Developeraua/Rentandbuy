@@ -48,7 +48,7 @@ export default function UserDashboard() {
           <div>
             <p className="text-[#1E40AF] font-black tracking-widest text-xs">MY ACCOUNT</p>
             <h1 className="font-display font-black text-3xl text-[#0F172A] mt-1">Hello, {user.name.split(" ")[0]} ðŸ‘‹</h1>
-            <p className="text-sm text-slate-700">{user.email} â€¢ End User</p>
+            <p className="text-sm text-slate-700">{user.email}  - ¢ End User</p>
           </div>
           <Link href="/booking" className="inline-flex items-center gap-2 bg-[#1E40AF] hover:bg-[#2563EB] text-white font-bold px-6 py-3 rounded-full shadow-lg shadow-blue-800/25"><CalendarCheck size={17} /> New Booking Request</Link>
         </div>
@@ -68,17 +68,17 @@ export default function UserDashboard() {
               {bookings.length === 0 ? <p className="text-sm text-slate-700 py-6 text-center">No requests yet. <Link href="/booking" className="font-bold text-[#1E40AF] hover:underline">Submit your first booking â†’</Link></p> :
                 bookings.map((b: any) => (
                   <div key={b.id} className="border-2 border-[#E6F0FF] rounded-2xl p-4">
-                    <div className="flex justify-between gap-2 flex-wrap"><p className="font-bold text-[#1E40AF]">{b.type} Request <span className="text-xs text-slate-600">â€¢ {new Date(b.createdAt).toLocaleDateString("en-NG")}</span></p>
+                    <div className="flex justify-between gap-2 flex-wrap"><p className="font-bold text-[#1E40AF]">{b.type} Request <span className="text-xs text-slate-600"> - ¢ {new Date(b.createdAt).toLocaleDateString("en-NG")}</span></p>
                       <span className={`text-[11px] font-black px-2.5 py-1 rounded-full ${b.status === "new" ? "bg-[#1E40AF] text-white" : b.status === "contacted" ? "bg-amber-400 text-amber-950" : "bg-emerald-500 text-white"}`}>{b.status.toUpperCase()}</span></div>
-                    <p className="text-sm text-slate-800 mt-1">{b.description || "â€”"}</p>
-                    <p className="text-xs text-slate-700 mt-1">{b.location ? `ðŸ“ ${b.location} â€¢ ` : ""}{Number(b.priceMax) ? `${naira(b.priceMin)} â€“ ${naira(b.priceMax)}` : ""}{b.notifyAt ? ` â€¢ Notify: ${new Date(b.notifyAt).toLocaleString("en-NG")}` : ""}</p>
+                    <p className="text-sm text-slate-800 mt-1">{b.description || " - ”"}</p>
+                    <p className="text-xs text-slate-700 mt-1">{b.location ? `ðŸ“ ${b.location}  - ¢ ` : ""}{Number(b.priceMax) ? `${naira(b.priceMin)}  - “ ${naira(b.priceMax)}` : ""}{b.notifyAt ? `  - ¢ Notify: ${new Date(b.notifyAt).toLocaleString("en-NG")}` : ""}</p>
                   </div>
                 ))}
             </div>
 
             <h2 className="font-display font-bold text-xl text-[#0F172A] flex items-center gap-2 mt-8"><LockOpen className="text-[#1E40AF]" size={20} /> My Unlocked Listings</h2>
             <div className="grid gap-2.5 mt-4">
-              {unlocks.length === 0 ? <p className="text-sm text-slate-700">Nothing unlocked yet â€” open any listing and pay the service fee to see its photos & vendor phone.</p> :
+              {unlocks.length === 0 ? <p className="text-sm text-slate-700">Nothing unlocked yet  - ” open any listing and pay the service fee to see its photos & vendor phone.</p> :
                 unlocks.map((u: any) => <Link key={u.id} href={`/listings/${u.listingId}`} className="flex items-center justify-between gap-3 bg-[#E6F0FF]/60 hover:bg-[#E6F0FF] rounded-2xl px-4 py-3 font-semibold text-[#1E40AF] text-sm"><span>{titleOf(u.listingId)}</span><span className="text-xs text-emerald-600 font-black">UNLOCKED âœ“</span></Link>)}
             </div>
 
@@ -87,7 +87,7 @@ export default function UserDashboard() {
               {payments.length === 0 ? <p className="text-sm text-slate-700">No payments yet.</p> : payments.map((p: any) => (
                 <div key={p.id} className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6F0FF] pb-2.5 text-sm">
                   <span className="font-mono text-xs text-slate-700">{p.reference}</span>
-                  <span className="font-semibold capitalize">{p.purpose.replace(/_/g, " ")}{p.listingId ? ` â€¢ ${titleOf(p.listingId).slice(0, 40)}` : ""}</span>
+                  <span className="font-semibold capitalize">{p.purpose.replace(/_/g, " ")}{p.listingId ? `  - ¢ ${titleOf(p.listingId).slice(0, 40)}` : ""}</span>
                   <span className="font-black text-[#1E40AF]">{naira(p.amount)}</span>
                   <span className={`text-[11px] font-black px-2.5 py-1 rounded-full ${p.status === "verified" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>{p.status.toUpperCase()}</span>
                 </div>

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useEffect, useMemo, useState } from "react";
 import { Search, Upload, X, Loader2, ImagePlus, Link2, MapPin, CheckCircle2, Hash, Clock } from "lucide-react";
 import ListingCard, { ListingT } from "./ListingCard";
@@ -6,10 +6,10 @@ import PayButton from "./PayButton";
 import { naira, FALLBACK_IMAGES } from "@/lib/helpers";
 
 const META: Record<string, { title: string; tagline: string; fallback: string[] }> = {
-  accommodation: { title: "Accommodations", tagline: "Flats, self-contains & family homes for rent across Bauchi â€” photos unlock after the service fee.", fallback: FALLBACK_IMAGES.accommodation },
-  hotel: { title: "Hotels", tagline: "Hotels, guest houses & short-let apartments across Bauchi State â€” book direct, photos unlock after the service fee.", fallback: FALLBACK_IMAGES.accommodation },
-  property: { title: "Properties", tagline: "Houses and land for sale in Bauchi State â€” full photos & videos unlock after the service fee.", fallback: FALLBACK_IMAGES.property },
-  product: { title: "Products", tagline: "Buy quality products from verified Bauchi vendors â€” photos are free, vendor phone unlocks after the fee.", fallback: FALLBACK_IMAGES.product },
+  accommodation: { title: "Accommodations", tagline: "Flats, self-contains & family homes for rent across Bauchi  - ” photos unlock after the service fee.", fallback: FALLBACK_IMAGES.accommodation },
+  hotel: { title: "Hotels", tagline: "Hotels, guest houses & short-let apartments across Bauchi State  - ” book direct, photos unlock after the service fee.", fallback: FALLBACK_IMAGES.accommodation },
+  property: { title: "Properties", tagline: "Houses and land for sale in Bauchi State  - ” full photos & videos unlock after the service fee.", fallback: FALLBACK_IMAGES.property },
+  product: { title: "Products", tagline: "Buy quality products from verified Bauchi vendors  - ” photos are free, vendor phone unlocks after the fee.", fallback: FALLBACK_IMAGES.product },
 };
 
 export default function CategoryGrid({ category }: { category: string }) {
@@ -96,7 +96,7 @@ export default function CategoryGrid({ category }: { category: string }) {
               <button onClick={() => { setShowUpload(true); setNeedPay(false); }} className="cta-text inline-flex items-center gap-2 bg-[#1E40AF] hover:bg-[#2563EB] text-white font-bold px-7 py-3.5 rounded-full shadow-lg shadow-blue-800/30"><Upload size={19} /> Upload Data</button>
             </div>
           )}
-          {user?.role === "end_user" && <p className="mt-4 text-xs font-semibold text-[#1E40AF] bg-white inline-block px-4 py-2 rounded-full border border-blue-200">You are signed in as End User â€” uploading is for Vendors & Admin only.</p>}
+          {user?.role === "end_user" && <p className="mt-4 text-xs font-semibold text-[#1E40AF] bg-white inline-block px-4 py-2 rounded-full border border-blue-200">You are signed in as End User  - ” uploading is for Vendors & Admin only.</p>}
         </div>
       </section>
 
@@ -115,12 +115,12 @@ export default function CategoryGrid({ category }: { category: string }) {
         <div className="bg-white border-2 border-[#E6F0FF] rounded-3xl p-4 shadow-sm grid sm:grid-cols-4 gap-3 mb-8">
           <label className="flex items-center gap-2 rounded-xl bg-[#E6F0FF]/60 px-3"><Search size={17} className="text-[#1E40AF]" /><input value={q} onChange={e => { setQ(e.target.value); setPage(1); }} placeholder="Search name..." className="bg-transparent outline-none py-3 text-sm w-full" /></label>
           <label className="flex items-center gap-2 rounded-xl bg-[#E6F0FF]/60 px-3"><MapPin size={17} className="text-[#1E40AF]" /><select value={loc} onChange={e => { setLoc(e.target.value); setPage(1); }} className="bg-transparent outline-none py-3 text-sm w-full"><option value="">All locations</option>{locations.map(l => <option key={l}>{l}</option>)}</select></label>
-          <input type="number" value={maxPrice} onChange={e => { setMaxPrice(e.target.value); setPage(1); }} placeholder="Max price (Ã¢â€šÂ¦)" className="rounded-xl bg-[#E6F0FF]/60 px-4 py-3 text-sm outline-none" />
+          <input type="number" value={maxPrice} onChange={e => { setMaxPrice(e.target.value); setPage(1); }} placeholder="Max price (Ã¢ - šÂ¦)" className="rounded-xl bg-[#E6F0FF]/60 px-4 py-3 text-sm outline-none" />
           <p className="flex items-center justify-center text-sm font-bold text-[#1E40AF]">{filtered.length} listing{filtered.length !== 1 ? "s" : ""} found</p>
         </div>
 
         {loading ? <div className="grid place-items-center py-20"><Loader2 className="animate-spin text-[#1E40AF]" size={36} /></div>
-          : pageItems.length === 0 ? <div className="text-center py-16 bg-[#E6F0FF]/50 rounded-3xl"><p className="font-display font-bold text-[#1E40AF] text-xl">No listings yet</p><p className="text-sm text-slate-700 mt-1">Try a different search â€” or a vendor can upload the first one.</p></div>
+          : pageItems.length === 0 ? <div className="text-center py-16 bg-[#E6F0FF]/50 rounded-3xl"><p className="font-display font-bold text-[#1E40AF] text-xl">No listings yet</p><p className="text-sm text-slate-700 mt-1">Try a different search  - ” or a vendor can upload the first one.</p></div>
           : <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{pageItems.map(i => <ListingCard key={i.id} item={i} />)}</div>}
 
         {pages > 1 && (
@@ -134,11 +134,11 @@ export default function CategoryGrid({ category }: { category: string }) {
         <div className="fixed inset-0 z-[70] bg-black/55 backdrop-blur-sm overflow-y-auto p-4" onClick={() => setShowUpload(false)}>
           <div className="bg-white rounded-3xl max-w-2xl mx-auto my-6 p-6 sm:p-8 shadow-2xl animate-fadeUp" onClick={e => e.stopPropagation()}>
             <div className="flex items-start justify-between gap-3">
-              <div><h2 className="font-display font-extrabold text-2xl text-[#0F172A]">Upload Data â€” {META[category].title.slice(0, -1)}</h2><p className="text-xs text-slate-700 mt-1">Vendor fee: <b>{naira(uploadFee)}</b> per upload (admin-configurable). {user.role === "super_admin" ? "Admin uploads are free." : "You'll be prompted to pay if no verified fee credit exists."}</p></div>
+              <div><h2 className="font-display font-extrabold text-2xl text-[#0F172A]">Upload Data  - ” {META[category].title.slice(0, -1)}</h2><p className="text-xs text-slate-700 mt-1">Vendor fee: <b>{naira(uploadFee)}</b> per upload (admin-configurable). {user.role === "super_admin" ? "Admin uploads are free." : "You'll be prompted to pay if no verified fee credit exists."}</p></div>
               <button onClick={() => setShowUpload(false)} className="w-9 h-9 grid place-items-center rounded-full bg-[#E6F0FF] text-[#1E40AF] shrink-0"><X /></button>
             </div>
 
-              {/* Auto listing ID â€” shown at the top of every upload */}
+              {/* Auto listing ID  - ” shown at the top of every upload */}
               <div className="mt-4 flex items-center gap-3 bg-[#0F172A] text-white rounded-2xl px-4 py-3">
                 <span className="w-10 h-10 rounded-xl bg-white/10 grid place-items-center shrink-0"><Hash size={20} className="text-[#7DD3FC]" /></span>
                 <div className="min-w-0">
@@ -153,7 +153,7 @@ export default function CategoryGrid({ category }: { category: string }) {
                 <div className="flex items-center gap-3 bg-amber-50 border-2 border-amber-300 text-amber-900 rounded-2xl px-4 py-3">
                   <Clock size={20} className="shrink-0" />
                   <p className="text-xs font-semibold">
-                    <b>Auto-expires after 7 days.</b> This listing will be permanently deleted one week from upload â€” no date to enter. Renew anytime from the Admin Dashboard.
+                    <b>Auto-expires after 7 days.</b> This listing will be permanently deleted one week from upload  - ” no date to enter. Renew anytime from the Admin Dashboard.
                   </p>
                 </div>
               )}
@@ -161,7 +161,7 @@ export default function CategoryGrid({ category }: { category: string }) {
             {needPay ? (
               <div className="mt-6 text-center bg-[#E6F0FF] rounded-3xl p-6">
                 <p className="font-display font-bold text-[#1E40AF] text-lg">Service fee required before upload</p>
-                <p className="text-sm text-slate-800 mt-2 max-w-md mx-auto">Vendors pay a one-time service fee per listing upload. Pay {naira(uploadFee)} via Paystack â€” once verified on the server, your listing can go live. Keep this form open; after payment, press â€œPublishâ€ again.</p>
+                <p className="text-sm text-slate-800 mt-2 max-w-md mx-auto">Vendors pay a one-time service fee per listing upload. Pay {naira(uploadFee)} via Paystack  - ” once verified on the server, your listing can go live. Keep this form open; after payment, press "Publish -  again.</p>
                 <div className="mt-5 flex justify-center"><PayButton purpose="vendor_upload_fee" amount={uploadFee} label={`Pay ${naira(uploadFee)} Upload Fee`} user={user} onPaid={() => setNeedPay(false)} /></div>
                 <button onClick={() => setNeedPay(false)} className="mt-3 text-sm font-semibold text-[#1E40AF]">Back to form</button>
               </div>
@@ -171,7 +171,7 @@ export default function CategoryGrid({ category }: { category: string }) {
                 {category === "product" && <input className={inp} placeholder={"Type / Model (e.g. Electronics)"} value={form.productType} onChange={e => setForm({ ...form, productType: e.target.value })} />}
                 {category === "property" && <input className={inp} placeholder="Size (e.g. 650 sqm plot)" value={form.size} onChange={e => setForm({ ...form, size: e.target.value })} />}
                 <div className="grid sm:grid-cols-2 gap-3">
-                  <input required type="number" min={1} className={inp} placeholder="Price (Ã¢â€šÂ¦) *" value={form.price} onChange={e => setForm({ ...form, price: e.target.value })} />
+                  <input required type="number" min={1} className={inp} placeholder="Price (Ã¢ - šÂ¦) *" value={form.price} onChange={e => setForm({ ...form, price: e.target.value })} />
                   <input required className={inp} placeholder="Location * (e.g. GRA, Bauchi)" value={form.location} onChange={e => setForm({ ...form, location: e.target.value })} />
                 </div>
                 {(category === "accommodation" || category === "hotel") && <div className="grid sm:grid-cols-2 gap-3">
@@ -182,7 +182,7 @@ export default function CategoryGrid({ category }: { category: string }) {
                 <div className="border-2 border-dashed border-[#1E40AF]/40 bg-[#E6F0FF]/50 rounded-2xl p-4">
                   <p className="font-bold text-sm text-[#1E40AF] flex items-center gap-2"><ImagePlus size={17} className="text-[#1E40AF]" /> Photos / Videos</p>
                   <input type="file" accept="image/*,video/*" multiple onChange={e => onFiles(e.target.files)} className="mt-3 text-sm w-full" />
-                  <div className="flex items-center gap-2 mt-3 bg-white rounded-xl px-3 border border-[#E6F0FF]"><Link2 size={15} className="text-[#1E40AF]" /><input value={form.imageUrl} onChange={e => setForm({ ...form, imageUrl: e.target.value })} placeholder="â€¦or paste an image/video URL" className="outline-none py-2.5 text-sm w-full" /></div>
+                  <div className="flex items-center gap-2 mt-3 bg-white rounded-xl px-3 border border-[#E6F0FF]"><Link2 size={15} className="text-[#1E40AF]" /><input value={form.imageUrl} onChange={e => setForm({ ...form, imageUrl: e.target.value })} placeholder=" - ¦or paste an image/video URL" className="outline-none py-2.5 text-sm w-full" /></div>
                   {files.length > 0 && <div className="flex gap-2 mt-3 flex-wrap">{files.map((f, i) => f.startsWith("data:video") ? <span key={i} className="text-xs bg-white border border-blue-200 rounded-lg px-2 py-1 font-bold text-[#1E40AF]">Video {i + 1}</span> : <img loading="lazy" decoding="async" key={i} src={f} className="w-16 h-16 rounded-lg object-cover border" alt="" />)}</div>}
                   <p className="text-[11px] text-slate-600 mt-2">In production these upload to Cloudinary/S3. Here they are stored with the listing so the demo works instantly.</p>
                 </div>

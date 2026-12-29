@@ -6,7 +6,7 @@ import { Eye, EyeOff, UserPlus, ShieldCheck, Store, User, KeyRound, Check, X } f
 import { isValidEmail, isValidNigerianPhone, passwordStrength } from "@/lib/helpers";
 
 const TABS = [
-  { k: "end_user", l: "End User", icon: User, note: "For tenants & buyers â€” book, pay & unlock listings." },
+  { k: "end_user", l: "End User", icon: User, note: "For tenants & buyers  - ” book, pay & unlock listings." },
   { k: "vendor", l: "Vendor", icon: Store, note: "List your accommodations, properties & products (upload fee applies)." },
   { k: "super_admin", l: "Super Admin", icon: ShieldCheck, note: "Invite-only. Requires the admin secret key." },
 ];
@@ -29,7 +29,7 @@ export default function SignUpPage() {
     if (!isValidEmail(form.email)) return setErr("Please enter a valid email address.");
     if (!isValidNigerianPhone(form.phone)) return setErr("Please enter a valid Nigerian phone number (e.g. 09068865057).");
     if (mismatch) return setErr("Passwords do not match.");
-    if (strength < 3) return setErr("Password too weak â€” use 8+ characters with uppercase, a number and a symbol.");
+    if (strength < 3) return setErr("Password too weak  - ” use 8+ characters with uppercase, a number and a symbol.");
     if (role === "super_admin" && !form.secretKey.trim()) return setErr("Super Admin secret / invite key is required.");
     setLoading(true);
     try {
@@ -48,7 +48,7 @@ export default function SignUpPage() {
       <div className="w-full max-w-xl mx-auto bg-white border-2 border-[#E6F0FF] rounded-[2rem] shadow-2xl shadow-blue-900/10 p-6 sm:p-9 animate-fadeUp">
         <div className="text-center">
           <h1 className="font-display font-black text-3xl text-[#0F172A]">Create your account</h1>
-          <p className="text-sm text-slate-700 mt-1">Choose your account type â€” every role gets its own dashboard.</p>
+          <p className="text-sm text-slate-700 mt-1">Choose your account type  - ” every role gets its own dashboard.</p>
         </div>
 
         <div className="grid grid-cols-3 gap-2 mt-6 bg-[#E6F0FF] p-1.5 rounded-full">

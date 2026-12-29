@@ -16,7 +16,7 @@ export async function POST(req: Request) {
   // Everything except a booking payment requires a signed-in account.
   // Booking payments are allowed for guests (any site visitor) — paid before submit.
   if (!user && purpose === "vendor_upload_fee") {
-    return Response.json({ error: "Please sign in first — then return to pay." }, { status: 401 });
+    return Response.json({ error: "Please Pay securely with card or transfer. No account needed." }, { status: 401 });
   }
   if (purpose === "listing_unlock" && !b.listingId) return Response.json({ error: "Listing reference missing." }, { status: 400 });
   if (purpose === "booking" && (!b.booking || !b.booking.name?.trim() || !b.booking.type))
