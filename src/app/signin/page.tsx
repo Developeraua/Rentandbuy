@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -32,7 +32,7 @@ const fill = (email: string, password: string) => setForm({ email, password });
     <div className="min-h-[80vh] grid place-items-center px-4 py-14 bg-gradient-to-b from-[#BFDBFE]/70 via-[#F4F7FE] to-[#F4F7FE]">
       <div className="w-full max-w-md bg-white border-2 border-[#E6F0FF] rounded-[2rem] shadow-2xl shadow-blue-900/10 p-7 sm:p-9 animate-fadeUp">
         <div className="text-center">
-          <img src="https://ibeihkdyznjsoshjggav.supabase.co/storage/v1/object/public/site_pictures/admin/logo.jpeg" alt="RentandBuy logo" className="h-16 w-auto mx-auto object-contain" />
+          <img loading="lazy" decoding="async" src="https://ibeihkdyznjsoshjggav.supabase.co/storage/v1/object/public/site_pictures/admin/logo.jpeg" alt="RentandBuy logo" className="h-16 w-auto mx-auto object-contain" />
           <h1 className="font-display font-black text-2xl text-[#0F172A] mt-4">Welcome back</h1>
           <p className="text-sm text-slate-700 mt-1">Sign in to book, unlock listings & manage uploads.</p>
         </div>
@@ -59,4 +59,5 @@ const fill = (email: string, password: string) => setForm({ email, password });
   );
 }
 export default function SignInPage() { return <Suspense><Inner /></Suspense>; }
+
 

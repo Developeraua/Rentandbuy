@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { cookies } from "next/headers";
 import { db } from "@/db";
-import { listings, users, unlocks } from "@/db/schema";
+import { listings, users, unlocks, payments } from "@/db/schema";
 import { eq, and } from "drizzle-orm";
 import { getCurrentUser } from "@/lib/auth";
 import { ensureSeed, getSettings } from "@/lib/seed";
@@ -32,6 +33,7 @@ export default async function ListingDetail({ params }: { params: Promise<{ id: 
     const u = await db.select().from(unlocks).where(and(eq(unlocks.userId, user.id), eq(unlocks.listingId, l.id))).limit(1);
     unlocked = !!u[0];
   }
+  if (!user && !unlocked) { const gk = (await cookies()).get("guest_pay_key")?.value; if (gk) { const gp = await db.select().from(payments).where(and(eq(payments.guestKey, gk), eq(payments.listingId, l.id), eq(payments.purpose, "listing_unlock"), eq(payments.status, "verified"))).limit(1); unlocked = !!gp[0]; } }
   const isProduct = l.category === "product";
   const isAdminUpload = vendor?.role === "super_admin";
   const isRealEstate = l.category === "accommodation" || l.category === "property";
@@ -148,7 +150,7 @@ export default async function ListingDetail({ params }: { params: Promise<{ id: 
                   </div>
                   <p className="text-xs text-[#CCE0FF] mt-4 leading-relaxed">Every detail of this uploader — name, company and direct phone number — stays hidden until the <b>{naira(unlockFee)} service fee</b> is verified. Only after payment does the full uploader profile and contact button appear here.</p>
                   <a href="#unlock-cta" className="mt-4 w-full inline-flex items-center justify-center gap-2 bg-cta-gradient text-white font-bold text-[16px] px-5 py-3 rounded-full shadow-lg shadow-blue-950/40"><Lock size={16} /> Unlock Uploader Profile — {naira(unlockFee)}</a>
-                  <p className="text-[11px] text-white/50 mt-3 flex items-center gap-1.5"><Building2 size={13} /> Listing ID #{l.id} • Server-verified via OPay</p>
+                  <p className="text-[11px] text-white/50 mt-3 flex items-center gap-1.5"><Building2 size={13} /> Listing ID #{l.id} • Server-verified via Paystack</p>
                 </div>
               </div>
             ) : (
@@ -158,7 +160,7 @@ export default async function ListingDetail({ params }: { params: Promise<{ id: 
                   <div><p className="font-display font-bold text-[#1E40AF]">{vendor?.name || "RENTANDBUY Vendor"}</p><p className="text-xs text-slate-700">{isAdminUpload ? "Verified Uploader" : vendor?.company ? `${vendor.company} • ` : ""}{catLabel} Vendor</p></div>
                 </div>
                 <p className="text-xs text-slate-700 mt-3 flex items-center gap-1.5"><ShieldCheck size={14} className="text-emerald-500" /> Phone is pulled from the uploader's profile and shown only after a verified fee.</p>
-                <p className="text-xs text-slate-700 mt-1.5 flex items-center gap-1.5"><Building2 size={14} className="text-[#1E40AF]" /> Listing ID #{l.id} • Verified server-side payments via OPay</p>
+                <p className="text-xs text-slate-700 mt-1.5 flex items-center gap-1.5"><Building2 size={14} className="text-[#1E40AF]" /> Listing ID #{l.id} • Verified server-side payments via Paystack</p>
               </div>
             )}
           </aside>
@@ -167,3 +169,4 @@ export default async function ListingDetail({ params }: { params: Promise<{ id: 
     </div>
   );
 }
+

@@ -1,4 +1,4 @@
-﻿import { pgTable, serial, text, integer, timestamp, boolean, uniqueIndex, jsonb } from "drizzle-orm/pg-core";
+import { pgTable, serial, text, integer, timestamp, boolean, uniqueIndex, jsonb } from "drizzle-orm/pg-core";
 
 export const users = pgTable("users", {
   id: serial("id").primaryKey(),
@@ -40,7 +40,7 @@ export const payments = pgTable("payments", {
   listingId: integer("listing_id"),
   purpose: text("purpose").notNull(), // listing_unlock | vendor_upload_fee | booking
   amount: integer("amount").notNull(),
-  gateway: text("gateway").default("opay"),
+  gateway: text("gateway").default("Paystack"),
   reference: text("reference").notNull().unique(),
   status: text("status").notNull().default("pending"), // pending | verified | failed
   consumed: boolean("consumed").default(false),
@@ -121,4 +121,5 @@ export const passwordResets = pgTable("password_resets", {
   expiresAt: timestamp("expires_at").notNull(),
   used: boolean("used").default(false),
 });
+
 

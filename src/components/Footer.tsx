@@ -18,7 +18,7 @@ export default async function Footer() {
       <div className="max-w-7xl mx-auto px-4 py-14 grid md:grid-cols-2 lg:grid-cols-4 gap-10">
         <div>
           <span className="inline-block bg-white rounded-2xl px-3 py-2 shadow-lg shadow-blue-950/30">
-            <img src="https://ibeihkdyznjsoshjggav.supabase.co/storage/v1/object/public/site_pictures/admin/logo.jpeg" alt="RentandBuy logo" className="h-14 w-auto object-contain" />
+            <img loading="lazy" decoding="async" src="https://ibeihkdyznjsoshjggav.supabase.co/storage/v1/object/public/site_pictures/admin/logo.jpeg" alt="RentandBuy logo" className="h-14 w-auto object-contain" />
           </span>
           <p className="text-xs text-white/70 font-semibold mt-2">Bauchi • Rent • Buy • Products</p>
           <p className="text-white/90 text-sm leading-relaxed mt-4">Bauchi State's trusted marketplace for accommodations, properties and products. Find it. Rent it. Buy it. Direct.</p>
@@ -62,4 +62,5 @@ export default async function Footer() {
     </footer>
   );
 }
+
 

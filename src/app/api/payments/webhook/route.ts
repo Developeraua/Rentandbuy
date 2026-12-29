@@ -1,4 +1,4 @@
-﻿import { db } from "@/db";
+import { db } from "@/db";
 import { payments } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { markVerified } from "../verify/route";
@@ -7,26 +7,18 @@ import crypto from "crypto";
 export const dynamic = "force-dynamic";
 export async function POST(req: Request) {
   const raw = await req.text();
+  const secret = process.env.PAYSTACK_SECRET_KEY || "";
+  if (!secret) return Response.json({ error: "Not configured" }, { status: 503 });
+  const signature = req.headers.get("x-paystack-signature") || "";
+  const expected = crypto.createHmac("sha512", secret).update(raw).digest("hex");
+  if (signature !== expected) return Response.json({ error: "Invalid signature" }, { status: 401 });
   try {
     const evt = JSON.parse(raw);
-    const reference = evt.payload?.reference || evt.data?.reference;
-    const status = evt.payload?.status || evt.data?.status;
-    if (reference && status === "SUCCESS") {
-      const rows = await db.select().from(payments).where(eq(payments.reference, reference)).limit(1);
+    if (evt.event === "charge.success" && evt.data?.reference) {
+      const rows = await db.select().from(payments).where(eq(payments.reference, evt.data.reference)).limit(1);
       const p = rows[0];
-      const secret = process.env.OPAY_SECRET_KEY || "";
-      const merchantId = process.env.OPAY_MERCHANT_ID || "";
-      if (p && secret && merchantId) {
-        const payload = JSON.stringify({ country: "NG", reference });
-        const signature = crypto.createHmac("sha512", secret).update(payload).digest("hex");
-        const r = await fetch("https://liveapi.opaycheckout.com/api/v1/international/cashier/status", {
-          method: "POST",
-          headers: { Authorization: `Bearer ${signature}`, MerchantId: merchantId, "Content-Type": "application/json" },
-          body: payload,
-        });
-        const d: any = await r.json();
-        if (d.data?.status === "SUCCESS" && (!d.data.amount || d.data.amount.total === p.amount * 100))
-          await markVerified(p);
+      if (p && evt.data.amount === p.amount * 100 && evt.data.currency === "NGN") {
+        await markVerified(p);
       }
     }
   } catch {}

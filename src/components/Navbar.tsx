@@ -79,7 +79,7 @@ export default function Navbar() {
       <div ref={navRef} className="relative bg-white/95 backdrop-blur border-b border-[#E6F0FF] shadow-[0_2px_20px_rgba(30,64,175,0.08)]">
         <div className="max-w-7xl mx-auto px-4 h-[72px] flex items-center justify-between gap-3">
           <Link href="/" className="flex items-center gap-3 shrink-0" aria-label="RentandBuy home">
-            <img src="https://ibeihkdyznjsoshjggav.supabase.co/storage/v1/object/public/site_pictures/admin/logo.jpeg" alt="RentandBuy logo" className="h-12 w-auto object-contain" />
+            <img loading="lazy" decoding="async" src="https://ibeihkdyznjsoshjggav.supabase.co/storage/v1/object/public/site_pictures/admin/logo.jpeg" alt="RentandBuy logo" className="h-12 w-auto object-contain" />
             <p className="hidden sm:block text-[11px] text-slate-700 font-semibold leading-tight">Bauchi • Rent • Buy<br />Products</p>
           </Link>
 
@@ -206,7 +206,7 @@ export default function Navbar() {
           <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl animate-fadeUp" onClick={e => e.stopPropagation()}>
             <div className="flex justify-between items-start">
               {founderPhoto
-                ? <img src={founderPhoto} alt="Aliyu Usman" className="w-16 h-16 rounded-2xl object-cover object-top border-2 border-[#E6F0FF]" />
+                ? <img loading="lazy" decoding="async" src={founderPhoto} alt="Aliyu Usman" className="w-16 h-16 rounded-2xl object-cover object-top border-2 border-[#E6F0FF]" />
                 : <div className="w-16 h-16 rounded-2xl bg-cta-gradient text-white grid place-items-center font-display font-black text-xl">AU</div>}
               <button onClick={() => setShowAdmin(false)} aria-label="Close" className="w-9 h-9 grid place-items-center rounded-full bg-[#E6F0FF] text-[#0F172A]"><X size={18} /></button>
             </div>
@@ -224,4 +224,5 @@ export default function Navbar() {
     </header>
   );
 }
+
 

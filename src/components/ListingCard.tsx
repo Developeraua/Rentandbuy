@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { MapPin, Lock, Eye, CalendarDays } from "lucide-react";
 import { naira } from "@/lib/helpers";
 
@@ -15,7 +15,7 @@ export default function ListingCard({ item }: { item: ListingT }) {
   return (
     <Link href={`/listings/${item.id}`} className="group bg-white rounded-3xl border border-[#E6F0FF] shadow-[0_8px_30px_rgba(11,60,157,0.08)] hover:shadow-[0_16px_40px_rgba(30,94,255,0.18)] hover:-translate-y-1 transition overflow-hidden flex flex-col">
       <div className="relative h-52 overflow-hidden bg-[#E6F0FF]">
-        {img ? <img src={img} alt={item.nameType} className={`w-full h-full object-cover group-hover:scale-105 transition duration-500 ${isLockedMedia ? "blur-[6px] scale-110" : ""}`} /> : <div className="w-full h-full grid place-items-center text-[#1E40AF] font-bold">No photo</div>}
+        {img ? <img loading="lazy" decoding="async" src={img} alt={item.nameType} className={`w-full h-full object-cover group-hover:scale-105 transition duration-500 ${isLockedMedia ? "blur-[6px] scale-110" : ""}`} /> : <div className="w-full h-full grid place-items-center text-[#1E40AF] font-bold">No photo</div>}
         <span className="absolute top-3 left-3 bg-[#1E40AF] text-white text-xs font-bold px-3 py-1 rounded-full shadow">{catLabel}</span>
         {item.isFeatured && <span className="absolute top-3 right-3 bg-amber-400 text-amber-950 text-xs font-black px-3 py-1 rounded-full">FEATURED</span>}
         {isLockedMedia && <span className="absolute inset-0 grid place-items-center"><span className="flex flex-col items-center gap-1 bg-white/90 text-[#1E40AF] rounded-2xl px-4 py-3 shadow-xl"><Lock size={20} /><span className="text-xs font-black">PHOTOS LOCKED</span></span></span>}
@@ -36,3 +36,4 @@ export default function ListingCard({ item }: { item: ListingT }) {
     </Link>
   );
 }
+

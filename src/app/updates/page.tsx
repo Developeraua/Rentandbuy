@@ -29,7 +29,7 @@ export default function UpdatesPage() {
         <div className="max-w-7xl mx-auto px-4 py-12 text-center">
           <p className="text-[#1E40AF] font-black tracking-widest text-xs">LATEST FROM THE MARKETPLACE</p>
           <h1 className="page-title mt-2">Updates</h1>
-          <p className="text-slate-800 mt-2">Every new accommodation, property and product — newest first.</p>
+          <p className="text-slate-800 mt-2">Every new accommodation, property and product â€” newest first.</p>
         </div>
       </section>
       <div className="max-w-7xl mx-auto px-4 py-8">
@@ -49,3 +49,4 @@ export default function UpdatesPage() {
     </div>
   );
 }
+

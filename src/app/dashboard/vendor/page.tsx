@@ -51,7 +51,7 @@ export default function VendorDashboard() {
   const saveEdit = async (e: React.FormEvent) => {
     e.preventDefault();
     const r = await fetch(`/api/listings/${edit.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...edit, price: Number(edit.price) }) });
-    if (r.ok) { setEdit(null); setMsg("Listing updated ✓"); load(); } else setMsg("Update failed");
+    if (r.ok) { setEdit(null); setMsg("Listing updated âœ“"); load(); } else setMsg("Update failed");
   };
   const delListing = async (id: number) => { if (!confirm("Delete this listing permanently?")) return; await fetch(`/api/listings/${id}`, { method: "DELETE" }); load(); };
   const setBooking = async (id: number, patch: any) => { await fetch("/api/bookings", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, ...patch }) }); load(); };
@@ -59,7 +59,7 @@ export default function VendorDashboard() {
   const saveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
     const r = await fetch("/api/auth/profile", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(profile) });
-    const d = await r.json(); if (r.ok) { setUser(d.user); setMsg("Profile saved ✓ — this phone now shows under your listings after unlock."); } else setMsg(d.error || "Failed");
+    const d = await r.json(); if (r.ok) { setUser(d.user); setMsg("Profile saved âœ“ â€” this phone now shows under your listings after unlock."); } else setMsg(d.error || "Failed");
   };
 
   const inp = "w-full rounded-xl border-2 border-[#E6F0FF] focus:border-[#1E40AF] outline-none px-3.5 py-2.5 text-sm bg-white";
@@ -74,8 +74,8 @@ export default function VendorDashboard() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="text-[#1E40AF] font-black tracking-widest text-xs">VENDOR DASHBOARD</p>
-            <h1 className="font-display font-black text-3xl text-[#0F172A] mt-1">Hello, {user.name.split(" ")[0]} 👋</h1>
-            <p className="text-sm text-slate-700">{user.company || "Vendor"} • {user.phone} • {uploadCredit ? <span className="font-bold text-emerald-600">Upload fee credit available ✓</span> : <span className="font-bold text-amber-600">No upload fee credit — pay {naira(Number(settings.vendor_upload_fee || 1000))} before your next upload</span>}</p>
+            <h1 className="font-display font-black text-3xl text-[#0F172A] mt-1">Hello, {user.name.split(" ")[0]} ðŸ‘‹</h1>
+            <p className="text-sm text-slate-700">{user.company || "Vendor"} â€¢ {user.phone} â€¢ {uploadCredit ? <span className="font-bold text-emerald-600">Upload fee credit available âœ“</span> : <span className="font-bold text-amber-600">No upload fee credit â€” pay {naira(Number(settings.vendor_upload_fee || 1000))} before your next upload</span>}</p>
           </div>
           <div className="flex flex-wrap gap-2">
             {!uploadCredit && <PayButton purpose="vendor_upload_fee" amount={Number(settings.vendor_upload_fee || 1000)} label={`Pay ${naira(Number(settings.vendor_upload_fee || 1000))} Upload Fee`} user={user} onPaid={load} className="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-500 text-amber-950 font-black px-5 py-3 rounded-full text-sm shadow-lg" />}
@@ -101,12 +101,12 @@ export default function VendorDashboard() {
               <div className="flex flex-wrap gap-2 mb-5">
                 {[["Accommodation", "/accommodations"], ["Hotel", "/hotels"], ["Property", "/properties"], ["Product", "/products"]].map(([l, h]) => <Link key={h} href={h} className="inline-flex items-center gap-1.5 bg-[#E6F0FF] hover:bg-[#1E40AF] hover:text-white text-[#1E40AF] font-bold text-sm px-4 py-2.5 rounded-full transition"><Upload size={15} /> Upload {l}</Link>)}
               </div>
-              {listings.length === 0 ? <p className="text-center text-slate-700 py-10">No listings yet. Click Upload above — vendors pay a verified upload fee of {naira(Number(settings.vendor_upload_fee || 1000))} per listing (all categories).</p> : (
+              {listings.length === 0 ? <p className="text-center text-slate-700 py-10">No listings yet. Click Upload above â€” vendors pay a verified upload fee of {naira(Number(settings.vendor_upload_fee || 1000))} per listing (all categories).</p> : (
                 <div className="grid gap-3">
                   {listings.map((l: any) => (
                     <div key={l.id} className="flex flex-wrap items-center gap-3 border-2 border-[#E6F0FF] rounded-2xl p-3.5 hover:border-[#1E40AF]/40 transition">
-                      <img src={l.mediaUrls?.[0]} alt="" className="w-16 h-16 rounded-xl object-cover bg-[#E6F0FF]" />
-                      <div className="grow min-w-[180px]"><Link href={`/listings/${l.id}`} className="font-bold text-[#1E40AF] hover:underline">{l.nameType}</Link><p className="text-xs text-slate-700 capitalize">{l.listingCode && <span className="font-black text-[#0F172A]">{l.listingCode} • </span>}{l.category} • {l.location} • {new Date(l.createdAt).toLocaleDateString("en-NG")}</p></div>
+                      <img loading="lazy" decoding="async" src={l.mediaUrls?.[0]} alt="" className="w-16 h-16 rounded-xl object-cover bg-[#E6F0FF]" />
+                      <div className="grow min-w-[180px]"><Link href={`/listings/${l.id}`} className="font-bold text-[#1E40AF] hover:underline">{l.nameType}</Link><p className="text-xs text-slate-700 capitalize">{l.listingCode && <span className="font-black text-[#0F172A]">{l.listingCode} â€¢ </span>}{l.category} â€¢ {l.location} â€¢ {new Date(l.createdAt).toLocaleDateString("en-NG")}</p></div>
                       {(() => { const e = expiryState(l.expiresAt); return e.state === "none" ? null : (
                         <span className={`text-[11px] font-black px-2.5 py-1 rounded-full whitespace-nowrap ${e.badge}`}>{e.state === "expired" ? "EXPIRED" : e.state === "soon" ? `EXPIRES IN ${e.days}D` : `EXPIRES IN ${e.days} DAYS`}</span>
                       ); })()}
@@ -126,11 +126,11 @@ export default function VendorDashboard() {
                 bookings.map((b: any) => (
                   <div key={b.id} className={`border-2 rounded-2xl p-4.5 p-4 ${b.isRead ? "border-[#E6F0FF] bg-white" : "border-[#1E40AF]/40 bg-[#E6F0FF]/50"}`}>
                     <div className="flex flex-wrap items-center gap-2 justify-between">
-                      <p className="font-bold text-[#1E40AF]">{b.name} <span className="text-xs font-semibold text-slate-600">• {b.type} • {new Date(b.createdAt).toLocaleString("en-NG")}</span></p>
+                      <p className="font-bold text-[#1E40AF]">{b.name} <span className="text-xs font-semibold text-slate-600">â€¢ {b.type} â€¢ {new Date(b.createdAt).toLocaleString("en-NG")}</span></p>
                       <span className={`text-[11px] font-black px-2.5 py-1 rounded-full ${b.status === "new" ? "bg-[#1E40AF] text-white" : b.status === "contacted" ? "bg-amber-400 text-amber-950" : "bg-emerald-500 text-white"}`}>{b.status.toUpperCase()}</span>
                     </div>
-                    <p className="text-sm text-slate-800 mt-1.5 leading-relaxed">{b.description || "—"}</p>
-                    <p className="text-xs text-slate-700 mt-1.5 font-medium">{b.location ? `📍 ${b.location} • ` : ""}{Number(b.priceMin) || Number(b.priceMax) ? `${naira(b.priceMin)} – ${naira(b.priceMax)} • ` : ""}{b.notifyAt ? `Notify by: ${new Date(b.notifyAt).toLocaleString("en-NG")}` : ""} {!b.isRead && "• UNREAD"}</p>
+                    <p className="text-sm text-slate-800 mt-1.5 leading-relaxed">{b.description || "â€”"}</p>
+                    <p className="text-xs text-slate-700 mt-1.5 font-medium">{b.location ? `ðŸ“ ${b.location} â€¢ ` : ""}{Number(b.priceMin) || Number(b.priceMax) ? `${naira(b.priceMin)} â€“ ${naira(b.priceMax)} â€¢ ` : ""}{b.notifyAt ? `Notify by: ${new Date(b.notifyAt).toLocaleString("en-NG")}` : ""} {!b.isRead && "â€¢ UNREAD"}</p>
                     <div className="flex flex-wrap gap-2 mt-3">
                       {!b.isRead && <button onClick={() => setBooking(b.id, { isRead: true })} className="flex items-center gap-1 text-xs font-bold bg-white border-2 border-[#E6F0FF] text-[#1E40AF] px-3 py-2 rounded-full"><MailOpen size={14} /> Mark as read</button>}
                       {b.status !== "contacted" && <button onClick={() => setBooking(b.id, { status: "contacted", isRead: true })} className="flex items-center gap-1 text-xs font-bold bg-amber-400 text-amber-950 px-3 py-2 rounded-full"><Phone size={14} /> Mark Contacted</button>}
@@ -148,7 +148,7 @@ export default function VendorDashboard() {
               {payments.length === 0 ? <p className="text-center text-slate-700 py-10">No payments yet.</p> : (
                 <table className="w-full text-sm min-w-[620px]">
                   <thead><tr className="text-left text-[#1E40AF] border-b-2 border-[#E6F0FF]">{["Reference", "Purpose", "Listing", "Amount", "Status", "Date"].map(h => <th key={h} className="py-3 px-2 font-black text-xs tracking-wide">{h}</th>)}</tr></thead>
-                  <tbody>{payments.map((p: any) => <tr key={p.id} className="border-b border-[#E6F0FF]/70"><td className="py-3 px-2 font-mono text-xs">{p.reference}</td><td className="py-3 px-2 font-semibold capitalize">{p.purpose.replace(/_/g, " ")}</td><td className="py-3 px-2">{p.listingId ? `#${p.listingId}` : "—"}</td><td className="py-3 px-2 font-black text-[#1E40AF]">{naira(p.amount)}</td><td className="py-3 px-2"><span className={`text-[11px] font-black px-2.5 py-1 rounded-full ${p.status === "verified" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>{p.status.toUpperCase()}</span></td><td className="py-3 px-2 text-slate-700">{new Date(p.createdAt).toLocaleDateString("en-NG")}</td></tr>)}</tbody>
+                  <tbody>{payments.map((p: any) => <tr key={p.id} className="border-b border-[#E6F0FF]/70"><td className="py-3 px-2 font-mono text-xs">{p.reference}</td><td className="py-3 px-2 font-semibold capitalize">{p.purpose.replace(/_/g, " ")}</td><td className="py-3 px-2">{p.listingId ? `#${p.listingId}` : "â€”"}</td><td className="py-3 px-2 font-black text-[#1E40AF]">{naira(p.amount)}</td><td className="py-3 px-2"><span className={`text-[11px] font-black px-2.5 py-1 rounded-full ${p.status === "verified" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>{p.status.toUpperCase()}</span></td><td className="py-3 px-2 text-slate-700">{new Date(p.createdAt).toLocaleDateString("en-NG")}</td></tr>)}</tbody>
                 </table>
               )}
             </div>
@@ -156,12 +156,12 @@ export default function VendorDashboard() {
 
           {tab === "profile" && profile && (
             <form onSubmit={saveProfile} className="grid gap-3 max-w-lg">
-              <p className="text-sm text-slate-700">Your profile phone is pulled under every listing you upload — and only shown to users who paid the unlock fee.</p>
+              <p className="text-sm text-slate-700">Your profile phone is pulled under every listing you upload â€” and only shown to users who paid the unlock fee.</p>
               <label className="text-sm font-bold text-[#1E40AF]">Full name<input className={inp + " mt-1"} value={profile.name} onChange={e => setProfile({ ...profile, name: e.target.value })} /></label>
               <label className="text-sm font-bold text-[#1E40AF]">Company<input className={inp + " mt-1"} value={profile.company || ""} onChange={e => setProfile({ ...profile, company: e.target.value })} /></label>
               <label className="text-sm font-bold text-[#1E40AF]">Service / Vendor type<input className={inp + " mt-1"} value={profile.serviceType || ""} onChange={e => setProfile({ ...profile, serviceType: e.target.value })} /></label>
               <label className="text-sm font-bold text-[#1E40AF]">Phone (shown after unlock)<input className={inp + " mt-1"} value={profile.phone} onChange={e => setProfile({ ...profile, phone: e.target.value })} /></label>
-              <p className="text-sm text-slate-600">Email: <b>{profile.email}</b> • Role: <b className="capitalize">{profile.role.replace("_", " ")}</b> • Status: <b className="capitalize">{profile.status}</b></p>
+              <p className="text-sm text-slate-600">Email: <b>{profile.email}</b> â€¢ Role: <b className="capitalize">{profile.role.replace("_", " ")}</b> â€¢ Status: <b className="capitalize">{profile.status}</b></p>
               <button className="bg-[#1E40AF] hover:bg-[#2563EB] text-white font-black rounded-full py-3 w-fit px-8">Save Profile</button>
             </form>
           )}
@@ -173,7 +173,7 @@ export default function VendorDashboard() {
           <form onSubmit={saveEdit} className="bg-white rounded-3xl w-full max-w-lg p-6 grid gap-3 animate-fadeUp" onClick={e => e.stopPropagation()}>
             <div className="flex justify-between items-center"><h3 className="font-display font-bold text-xl text-[#0F172A]">Edit Listing #{edit.id}</h3><button type="button" onClick={() => setEdit(null)} className="w-9 h-9 grid place-items-center rounded-full bg-[#E6F0FF] text-[#1E40AF]"><X size={17} /></button></div>
             <input className={inp} value={edit.nameType} onChange={e => setEdit({ ...edit, nameType: e.target.value })} placeholder="Name / Type" />
-            <div className="grid grid-cols-2 gap-3"><input type="number" className={inp} value={edit.price} onChange={e => setEdit({ ...edit, price: e.target.value })} placeholder="Price ₦" /><input className={inp} value={edit.location} onChange={e => setEdit({ ...edit, location: e.target.value })} placeholder="Location" /></div>
+            <div className="grid grid-cols-2 gap-3"><input type="number" className={inp} value={edit.price} onChange={e => setEdit({ ...edit, price: e.target.value })} placeholder="Price â‚¦" /><input className={inp} value={edit.location} onChange={e => setEdit({ ...edit, location: e.target.value })} placeholder="Location" /></div>
             {edit.category === "property" && <input className={inp} value={edit.size || ""} onChange={e => setEdit({ ...edit, size: e.target.value })} placeholder="Size" />}
             {edit.category === "product" && <input className={inp} value={edit.productType || ""} onChange={e => setEdit({ ...edit, productType: e.target.value })} placeholder="Type / Model" />}
             {(edit.category === "accommodation" || edit.category === "hotel") && <div className="grid grid-cols-2 gap-3"><input className={inp} value={edit.waterSource || ""} onChange={e => setEdit({ ...edit, waterSource: e.target.value })} placeholder="Water source" /><input className={inp} value={edit.electricitySource || ""} onChange={e => setEdit({ ...edit, electricitySource: e.target.value })} placeholder="Electricity source" /></div>}
@@ -186,3 +186,5 @@ export default function VendorDashboard() {
     </div>
   );
 }
+
+

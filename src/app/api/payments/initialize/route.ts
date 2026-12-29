@@ -1,4 +1,4 @@
-﻿import { db } from "@/db";
+import { db } from "@/db";
 import { payments, users, listings } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { getCurrentUser } from "@/lib/auth";
@@ -15,7 +15,7 @@ export async function POST(req: Request) {
 
   // Everything except a booking payment requires a signed-in account.
   // Booking payments are allowed for guests (any site visitor) — paid before submit.
-  if (!user && purpose !== "booking") {
+  if (!user && purpose === "vendor_upload_fee") {
     return Response.json({ error: "Please sign in first — then return to pay." }, { status: 401 });
   }
   if (purpose === "listing_unlock" && !b.listingId) return Response.json({ error: "Listing reference missing." }, { status: 400 });
@@ -46,36 +46,38 @@ export async function POST(req: Request) {
   // attribute them to the platform owner (super admin) and keep the real guest's
   // details on the payment row itself (guestName/guestKey/bookingPayload).
   let systemUserId: number | null = null;
-  if (!user && purpose === "booking") {
+  if (!user) {
     const admin = await db.select().from(users).where(eq(users.email, "rentandbuysite@gmail.com")).limit(1);
     systemUserId = admin[0]?.id ?? null;
   }
 
-  const merchantId = process.env.OPAY_MERCHANT_ID || "";
-const publicKey = process.env.OPAY_PUBLIC_KEY || "";
-let authorizationUrl: string | null = null;
-let gateway = "opay-demo";
-if (merchantId && publicKey) {
+  const secretKey = process.env.PAYSTACK_SECRET_KEY || "";
+  if (!secretKey) return Response.json({ error: "Payment is not configured yet" }, { status: 503 });
+  const email = user?.email || b.booking?.email || "guest@rentandbuy.ng";
+  let authorizationUrl: string | null = null;
+  const gateway = "paystack";
   try {
-    const site = process.env.NEXT_PUBLIC_SITE_URL || "https://rentandbuy.ng";
-    const r = await fetch("https://liveapi.opaycheckout.com/api/v1/international/cashier/create", {
+    const site = process.env.NEXT_PUBLIC_SITE_URL || "https://rentandbuy-mu.vercel.app";
+    const r = await fetch("https://api.paystack.co/transaction/initialize", {
       method: "POST",
-      headers: { Authorization: `Bearer ${publicKey}`, MerchantId: merchantId, "Content-Type": "application/json" },
+      headers: { Authorization: `Bearer ${secretKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        country: "NG", reference,
-        amount: { total: amount * 100, currency: "NGN" },
-        returnUrl: `${site}/payment/callback?reference=${reference}`,
-        callbackUrl: `${site}/api/payments/webhook`,
-        cancelUrl: `${site}/payment/callback?reference=${reference}`,
-        expireAt: 30,
-        product: { name: `RentAndBuy ${purpose}`, description: `Payment for ${purpose}` },
-        userInfo: { userEmail: user ? user.email : (b.booking?.email || "guest@rentandbuy.ng"), userName: user?.name || b.booking?.name || "Guest" },
+        email,
+        amount: amount * 100,
+        reference,
+        currency: "NGN",
+        callback_url: `${site}/payment/callback?reference=${reference}`,
+        metadata: { purpose, listingId: b.listingId || null },
       }),
     });
     const d: any = await r.json();
-    if (d.code === "00000" && d.data?.cashierUrl) { authorizationUrl = d.data.cashierUrl; gateway = "opay"; }
-  } catch { /* fall back to demo checkout */ }
-}
+    if (!d.status || !d.data?.authorization_url) {
+      return Response.json({ error: d.message || "Could not start payment" }, { status: 502 });
+    }
+    authorizationUrl = d.data.authorization_url;
+  } catch {
+    return Response.json({ error: "Could not reach Paystack" }, { status: 502 });
+  }
 
 await db.insert(payments).values({
     userId: ownerUserId ?? systemUserId ?? 1, // guest bookings ride on the platform account
@@ -84,6 +86,6 @@ await db.insert(payments).values({
     guestKey: owner.guestKey || null,
     guestName: purpose === "booking" && !user ? (b.booking?.name || null) : null,
   });
-  return Response.json({ reference, amount, gateway, authorizationUrl, mode: gateway === "opay" ? "live" : "demo" });
+  return Response.json({ reference, amount, gateway, authorizationUrl, mode: "live" });
 }
 

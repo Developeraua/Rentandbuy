@@ -27,7 +27,7 @@ export default function ForgotPage() {
         </form>
         {token && (
           <div className="mt-5 bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
-            <p className="text-xs font-bold text-emerald-800">Demo mode — no SMTP configured, so your token is shown here (in production it is emailed to you):</p>
+            <p className="text-xs font-bold text-emerald-800">Demo mode â€” no SMTP configured, so your token is shown here (in production it is emailed to you):</p>
             <p className="text-[11px] font-mono break-all bg-white rounded-lg px-3 py-2 mt-2 text-slate-800">{token}</p>
             <Link href={`/reset-password?token=${token}`} className="mt-3 inline-flex items-center gap-1.5 font-bold text-[#1E40AF] text-sm hover:underline">Continue to reset password <ArrowRight size={15} /></Link>
           </div>
@@ -37,3 +37,4 @@ export default function ForgotPage() {
     </div>
   );
 }
+

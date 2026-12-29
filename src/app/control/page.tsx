@@ -16,7 +16,7 @@ function Toggle({ on, onChange, label, sub }: { on: boolean; onChange: () => voi
     <div className={`flex items-center justify-between gap-4 rounded-2xl border-2 p-4 transition ${on ? "border-[#1E40AF]/40 bg-[#E6F0FF]/60" : "border-emerald-300 bg-emerald-50"}`}>
       <div className="min-w-0">
         <p className="font-bold text-[#0F172A]">{label}</p>
-        <p className={`text-xs font-bold mt-0.5 ${on ? "text-[#1E40AF]" : "text-emerald-600"}`}>{on ? "PAYMENT REQUIRED" : "FREE — GATEWAY BYPASSED"}</p>
+        <p className={`text-xs font-bold mt-0.5 ${on ? "text-[#1E40AF]" : "text-emerald-600"}`}>{on ? "PAYMENT REQUIRED" : "FREE â€” GATEWAY BYPASSED"}</p>
         <p className="text-xs text-slate-700 mt-1">{sub}</p>
       </div>
       <button type="button" onClick={onChange} aria-pressed={on} aria-label={`Toggle ${label} payment`}
@@ -146,20 +146,20 @@ export default function ControlPage() {
   const togglePaywall = async (key: string, current: string) => {
     const next = current === "0" ? "1" : "0";
     const r = await fetch("/api/settings", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ [key]: next }) });
-    if (r.ok) { setMsg(next === "0" ? "✓ Payment bypassed — this category is now FREE for everyone." : "✓ Payment gateway re-enabled for this category."); await load(); }
+    if (r.ok) { setMsg(next === "0" ? "âœ“ Payment bypassed â€” this category is now FREE for everyone." : "âœ“ Payment gateway re-enabled for this category."); await load(); }
   };
   const delBooking = async (id: number) => {
     if (!confirm("Delete this booking request? (Do this once the request has been served)")) return;
-    await fetch(`/api/bookings?id=${id}`, { method: "DELETE" }); setMsg("✓ Booking request removed."); await load();
+    await fetch(`/api/bookings?id=${id}`, { method: "DELETE" }); setMsg("âœ“ Booking request removed."); await load();
   };
   const patchAdmin = async (id: number, status: string, label: string) => {
     const r = await fetch("/api/admin/users", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, status }) });
-    const d = await r.json(); setMsg(r.ok ? `✓ Admin ${label}.` : d.error || "Action failed"); await load();
+    const d = await r.json(); setMsg(r.ok ? `âœ“ Admin ${label}.` : d.error || "Action failed"); await load();
   };
   const delAdmin = async (id: number, name: string) => {
     if (!confirm(`Permanently delete admin account "${name}"?`)) return;
     const r = await fetch(`/api/admin/users?id=${id}`, { method: "DELETE" });
-    const d = await r.json(); setMsg(r.ok ? "✓ Admin account deleted." : d.error || "Delete failed"); await load();
+    const d = await r.json(); setMsg(r.ok ? "âœ“ Admin account deleted." : d.error || "Delete failed"); await load();
   };
 
   const statusBadge = (s: string) => s === "active" ? "bg-emerald-100 text-emerald-700" : s === "pending" ? "bg-amber-100 text-amber-700" : "bg-red-100 text-red-700";
@@ -177,7 +177,7 @@ export default function ControlPage() {
           <div>
             <p className="text-[#1E40AF] font-black tracking-widest text-xs uppercase">Control Center</p>
             <h1 className="font-display font-black text-3xl text-[#0F172A] mt-1">Site Controls</h1>
-            <p className="text-sm text-slate-700">Super Admin only — payment bypass, one-time keys, bookings, admin verification & activity.</p>
+            <p className="text-sm text-slate-700">Super Admin only â€” payment bypass, one-time keys, bookings, admin verification & activity.</p>
           </div>
           <span className="inline-flex items-center gap-2 bg-[#0F172A] text-white text-sm font-bold px-4 py-2.5 rounded-full"><ShieldCheck size={16} /> {me?.name || "Super Admin"}</span>
         </div>
@@ -186,7 +186,7 @@ export default function ControlPage() {
         {/* 1. PAYMENT GATEWAY BYPASS TOGGLES */}
         <section className="mt-7 bg-white border-2 border-[#E6F0FF] rounded-[2rem] shadow-xl shadow-blue-900/5 p-5 sm:p-7">
           <div className="flex items-center gap-3"><span className="w-11 h-11 rounded-2xl bg-[#E6F0FF] text-[#1E40AF] grid place-items-center"><ToggleLeft size={22} /></span>
-            <div><h2 className="font-display font-extrabold text-xl text-[#0F172A]">Payment Gateway Controls</h2><p className="text-sm text-slate-700">Turn a switch OFF to grant that category free to all visitors — no payment gateway verification.</p></div>
+            <div><h2 className="font-display font-extrabold text-xl text-[#0F172A]">Payment Gateway Controls</h2><p className="text-sm text-slate-700">Turn a switch OFF to grant that category free to all visitors â€” no payment gateway verification.</p></div>
           </div>
           <div className="grid md:grid-cols-3 gap-4 mt-5">
             {cats.map(c => (
@@ -196,7 +196,7 @@ export default function ControlPage() {
               </div>
             ))}
           </div>
-          <p className="text-xs text-slate-600 mt-4 flex items-center gap-1.5"><Sparkles size={14} className="text-[#1E40AF]" /> ON = a service fee is required to unlock (₦{Number(flags.unlock_fee || 1000)} for accommodations/properties, ₦{Number(flags.product_unlock_fee || 200)} for products). OFF = everything in that category displays free, instantly.</p>
+          <p className="text-xs text-slate-600 mt-4 flex items-center gap-1.5"><Sparkles size={14} className="text-[#1E40AF]" /> ON = a service fee is required to unlock (â‚¦{Number(flags.unlock_fee || 1000)} for accommodations/properties, â‚¦{Number(flags.product_unlock_fee || 200)} for products). OFF = everything in that category displays free, instantly.</p>
         </section>
 
         {/* 1b. ONE-TIME PAYMENT BYPASS KEY (OTP) */}
@@ -213,16 +213,16 @@ export default function ControlPage() {
                 Pick the listing to unlock
                 <select value={keyListing} onChange={e => setKeyListing(e.target.value)}
                   className="w-full rounded-xl border-2 border-[#E6F0FF] focus:border-[#1E40AF] outline-none px-3.5 py-2.5 text-sm bg-white mt-1">
-                  <option value="">— select a listing —</option>
+                  <option value="">â€” select a listing â€”</option>
                   {(listingCatalogue || []).map((l: any) => (
-                    <option key={l.id} value={l.listingCode || String(l.id)}>{l.listingCode || `#${l.id}`} — {l.nameType}</option>
+                    <option key={l.id} value={l.listingCode || String(l.id)}>{l.listingCode || `#${l.id}`} â€” {l.nameType}</option>
                   ))}
                 </select>
               </label>
               <p className="text-xs text-slate-700">Or paste an ID number directly (e.g. RAB-ACC-0001).</p>
               <button type="button" onClick={generateKey} disabled={genBusy}
                 className="bg-cta-gradient hover:brightness-110 text-white font-black rounded-full py-3.5 flex items-center justify-center gap-2 disabled:opacity-60 shadow-lg shadow-blue-800/25">
-                {genBusy ? <><Loader2 className="animate-spin" size={18} /> Generating…</> : <><KeyRound size={18} /> Generate Key</>}
+                {genBusy ? <><Loader2 className="animate-spin" size={18} /> Generatingâ€¦</> : <><KeyRound size={18} /> Generate Key</>}
               </button>
               {genErr && <p className="text-sm font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5">{genErr}</p>}
               {genKey && (
@@ -242,13 +242,13 @@ export default function ControlPage() {
                 className="w-full rounded-xl border-2 border-[#E6F0FF] focus:border-[#1E40AF] outline-none px-3.5 py-2.5 text-sm bg-white font-mono tracking-widest" />
               <button type="button" onClick={redeemKey} disabled={redeemBusy || redeemCode.trim().length < 11}
                 className="bg-[#1E40AF] hover:bg-[#2563EB] text-white font-black rounded-full py-3.5 flex items-center justify-center gap-2 disabled:opacity-60">
-                {redeemBusy ? <><Loader2 className="animate-spin" size={18} /> Verifying…</> : <><Unlock size={18} /> Unlock Now</>}
+                {redeemBusy ? <><Loader2 className="animate-spin" size={18} /> Verifyingâ€¦</> : <><Unlock size={18} /> Unlock Now</>}
               </button>
               {redeemErr && <p className="text-sm font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5">{redeemErr}</p>}
               {redeemMsg && <p className="text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2.5">
-                {redeemMsg}{unlockedListingId && <> — <a href={`/listings/${unlockedListingId}`} className="underline font-bold">open the listing →</a></>}
+                {redeemMsg}{unlockedListingId && <> â€” <a href={`/listings/${unlockedListingId}`} className="underline font-bold">open the listing â†’</a></>}
               </p>}
-              <p className="text-[11px] text-slate-600">Already-used keys are rejected with an “expired” message. Ambiguous characters (O↔0, I/L↔1) are auto-corrected.</p>
+              <p className="text-[11px] text-slate-600">Already-used keys are rejected with an â€œexpiredâ€ message. Ambiguous characters (Oâ†”0, I/Lâ†”1) are auto-corrected.</p>
             </div>
           </div>
 
@@ -266,7 +266,7 @@ export default function ControlPage() {
                         <td className="py-2.5 px-2 text-slate-700">{k.listingCode || `#${k.listingId}`}</td>
                         <td className="py-2.5 px-2"><span className={`text-[11px] font-black px-2.5 py-1 rounded-full ${k.status === "active" ? "bg-emerald-100 text-emerald-700" : "bg-slate-200 text-slate-600"}`}>{k.status === "active" ? "ACTIVE" : "EXPIRED"}</span></td>
                         <td className="py-2.5 px-2 text-xs text-slate-700">{new Date(k.createdAt).toLocaleString("en-NG")}</td>
-                        <td className="py-2.5 px-2 text-xs text-slate-700">{k.usedAt ? new Date(k.usedAt).toLocaleString("en-NG") : "—"}</td>
+                        <td className="py-2.5 px-2 text-xs text-slate-700">{k.usedAt ? new Date(k.usedAt).toLocaleString("en-NG") : "â€”"}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -279,7 +279,7 @@ export default function ControlPage() {
         {/* 5. ACTIVITY GRAPH & HIGHLIGHTS */}
         <section className="mt-6 bg-white border-2 border-[#E6F0FF] rounded-[2rem] shadow-xl shadow-blue-900/5 p-5 sm:p-7">
           <div className="flex items-center gap-3"><span className="w-11 h-11 rounded-2xl bg-[#E6F0FF] text-[#1E40AF] grid place-items-center"><Activity size={22} /></span>
-            <div><h2 className="font-display font-extrabold text-xl text-[#0F172A]">Site Activity & Highlights</h2><p className="text-sm text-slate-700">Last 14 days — sign-ups, uploads and booking requests.</p></div>
+            <div><h2 className="font-display font-extrabold text-xl text-[#0F172A]">Site Activity & Highlights</h2><p className="text-sm text-slate-700">Last 14 days â€” sign-ups, uploads and booking requests.</p></div>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mt-5">
             {[
@@ -296,7 +296,7 @@ export default function ControlPage() {
         {/* 2. ALL BOOKING REQUESTS */}
         <section className="mt-6 bg-white border-2 border-[#E6F0FF] rounded-[2rem] shadow-xl shadow-blue-900/5 p-5 sm:p-7">
           <div className="flex items-center gap-3"><span className="w-11 h-11 rounded-2xl bg-[#E6F0FF] text-[#1E40AF] grid place-items-center"><CalendarCheck size={22} /></span>
-            <div><h2 className="font-display font-extrabold text-xl text-[#0F172A]">All Booking Requests</h2><p className="text-sm text-slate-700">Every paid booking request — delete from the list once served.</p></div>
+            <div><h2 className="font-display font-extrabold text-xl text-[#0F172A]">All Booking Requests</h2><p className="text-sm text-slate-700">Every paid booking request â€” delete from the list once served.</p></div>
           </div>
           <div className="overflow-x-auto mt-5">
             {bookings.length === 0 ? <p className="text-center text-slate-700 py-8">No booking requests yet.</p> : (
@@ -308,8 +308,8 @@ export default function ControlPage() {
                       <td className="py-3 px-2 text-slate-700 whitespace-nowrap">{new Date(b.createdAt).toLocaleDateString("en-NG", { day: "numeric", month: "short" })}</td>
                       <td className="py-3 px-2 font-bold text-[#0F172A]">{b.name}{b.userId ? "" : <span className="ml-1.5 text-[10px] font-black bg-[#E6F0FF] text-[#1E40AF] px-1.5 py-0.5 rounded-full">GUEST</span>}</td>
                       <td className="py-3 px-2">{b.type}</td>
-                      <td className="py-3 px-2 text-slate-700">{b.location || "—"}</td>
-                      <td className="py-3 px-2 whitespace-nowrap">{Number(b.priceMax) ? `${naira(b.priceMin)} – ${naira(b.priceMax)}` : "—"}</td>
+                      <td className="py-3 px-2 text-slate-700">{b.location || "â€”"}</td>
+                      <td className="py-3 px-2 whitespace-nowrap">{Number(b.priceMax) ? `${naira(b.priceMin)} â€“ ${naira(b.priceMax)}` : "â€”"}</td>
                       <td className="py-3 px-2"><span className={`text-[11px] font-black px-2.5 py-1 rounded-full ${b.status === "new" ? "bg-[#1E40AF] text-white" : b.status === "contacted" ? "bg-amber-400 text-amber-950" : "bg-emerald-500 text-white"}`}>{b.status.toUpperCase()}</span></td>
                       <td className="py-3 px-2 text-right"><button onClick={() => delBooking(b.id)} className="inline-flex items-center gap-1 bg-red-50 hover:bg-red-100 text-red-600 font-bold text-xs px-3 py-2 rounded-full"><Trash2 size={14} /> Delete</button></td>
                     </tr>
@@ -337,7 +337,7 @@ export default function ControlPage() {
                       <td className="py-3 px-2 text-slate-700 text-xs">{u.email}<br />{u.phone}</td>
                       <td className="py-3 px-2"><span className={`text-[11px] font-black px-2.5 py-1 rounded-full ${statusBadge(u.status)}`}>{u.status.toUpperCase()}</span></td>
                       <td className="py-3 px-2 font-black text-[#1E40AF] text-lg">{u.uploads}</td>
-                      <td className="py-3 px-2 text-slate-700 text-xs whitespace-nowrap">{u.lastUpload ? <span className="inline-flex items-center gap-1"><Clock size={13} /> {new Date(u.lastUpload).toLocaleString("en-NG", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span> : "—"}</td>
+                      <td className="py-3 px-2 text-slate-700 text-xs whitespace-nowrap">{u.lastUpload ? <span className="inline-flex items-center gap-1"><Clock size={13} /> {new Date(u.lastUpload).toLocaleString("en-NG", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span> : "â€”"}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -349,7 +349,7 @@ export default function ControlPage() {
         {/* 4. ADMIN VERIFICATION */}
         <section className="mt-6 bg-white border-2 border-[#E6F0FF] rounded-[2rem] shadow-xl shadow-blue-900/5 p-5 sm:p-7">
           <div className="flex items-center gap-3"><span className="w-11 h-11 rounded-2xl bg-[#E6F0FF] text-[#1E40AF] grid place-items-center"><UserCheck size={22} /></span>
-            <div><h2 className="font-display font-extrabold text-xl text-[#0F172A]">Admin Sign-up Verification</h2><p className="text-sm text-slate-700">New Super Admin accounts start <b>pending</b> — verify them, restrict an active admin, or delete an account.</p></div>
+            <div><h2 className="font-display font-extrabold text-xl text-[#0F172A]">Admin Sign-up Verification</h2><p className="text-sm text-slate-700">New Super Admin accounts start <b>pending</b> â€” verify them, restrict an active admin, or delete an account.</p></div>
           </div>
           <div className="grid gap-3 mt-5">
             {admins.length === 0 && <p className="text-center text-slate-700 py-6">No admin accounts.</p>}
@@ -361,7 +361,7 @@ export default function ControlPage() {
                   <span className="w-11 h-11 rounded-full bg-[#0F172A] text-white grid place-items-center font-black">{a.name?.[0]}</span>
                   <div className="grow min-w-[200px]">
                     <p className="font-bold text-[#0F172A]">{a.name} {isSelf && <span className="text-xs font-bold text-[#1E40AF]">(you)</span>}</p>
-                    <p className="text-xs text-slate-700">{a.email} • {a.phone} • joined {new Date(a.createdAt).toLocaleDateString("en-NG")}</p>
+                    <p className="text-xs text-slate-700">{a.email} â€¢ {a.phone} â€¢ joined {new Date(a.createdAt).toLocaleDateString("en-NG")}</p>
                   </div>
                   <span className={`text-[11px] font-black px-2.5 py-1 rounded-full ${statusBadge(a.status)}`}>{a.status.toUpperCase()}</span>
                   <div className="flex flex-wrap gap-2">
@@ -381,3 +381,4 @@ export default function ControlPage() {
     </div>
   );
 }
+
