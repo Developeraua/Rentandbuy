@@ -94,7 +94,7 @@ export default function SignUpPage() {
             <div className="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 grid gap-2">
               <p className="text-xs font-bold text-amber-800 flex items-center gap-1.5"><KeyRound size={15} /> Super Admin creation is gated by invite secret key.</p>
               <input className={inp + " !border-amber-200"} placeholder="Secret / invite key *" value={form.secretKey} onChange={e => setForm({ ...form, secretKey: e.target.value })} />
-              <p className="text-[11px] text-amber-700">Demo key: <b>RAB-ADMIN-2026</b> (set via ADMIN_SECRET_KEY in production). The seeded Super Admin is Aliyu Usman — rentandbuysite@gmail.com.</p>
+             
             </div>
           )}
 
