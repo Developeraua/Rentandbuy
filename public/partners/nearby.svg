@@ -1,0 +1,31 @@
+<svg viewBox="0 0 420 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nearby Brokerage logo">
+  <defs>
+    <path id="arcTop" d="M 210,300 m -100,0 a 100,100 0 1,1 200,0 a 100,100 0 1,1 -200,0"/>
+  </defs>
+  <!-- House silhouette -->
+  <path d="M210 12 L398 178 L352 178 L352 448 L68 448 L68 178 L22 178 Z" fill="#16382B"/>
+  <rect x="312" y="88" width="36" height="92" fill="#16382B"/>
+  <!-- Emblem -->
+  <circle cx="210" cy="300" r="128" fill="#FFFFFF" stroke="#16A34A" stroke-width="5"/>
+  <circle cx="210" cy="300" r="114" fill="none" stroke="#16A34A" stroke-width="2"/>
+  <!-- Circular arrows -->
+  <path d="M 262 232 A 84 84 0 0 1 292 268" stroke="#16A34A" stroke-width="10" fill="none"/>
+  <polygon points="292,256 306,272 286,278" fill="#16A34A"/>
+  <path d="M 158 368 A 84 84 0 0 1 128 332" stroke="#DC2626" stroke-width="10" fill="none"/>
+  <polygon points="128,344 114,328 134,322" fill="#DC2626"/>
+  <!-- Two figures shaking hands -->
+  <circle cx="172" cy="272" r="15" fill="#E5E7EB"/>
+  <path d="M158 292 Q172 284 186 292 L190 330 L154 330 Z" fill="#E5E7EB"/>
+  <circle cx="248" cy="272" r="15" fill="#E5E7EB"/>
+  <path d="M234 292 Q248 284 262 292 L266 330 L230 330 Z" fill="#E5E7EB"/>
+  <path d="M186 300 L210 312 L234 300" stroke="#E5E7EB" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <!-- Arc text -->
+  <text font-family="Poppins, Arial, sans-serif" font-size="21" font-weight="800" fill="#16A34A" letter-spacing="3">
+    <textPath href="#arcTop" startOffset="25%" text-anchor="middle">NEARBY BROKERAGE</textPath>
+  </text>
+  <!-- Year markers -->
+  <text x="122" y="332" font-family="Poppins, Arial, sans-serif" font-size="20" font-weight="800" fill="#DC2626">20</text>
+  <text x="276" y="332" font-family="Poppins, Arial, sans-serif" font-size="20" font-weight="800" fill="#DC2626">21</text>
+  <!-- Arabic name -->
+  <text x="210" y="394" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#111111">السمسار القريب</text>
+</svg>

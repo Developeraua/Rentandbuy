@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.env
+.env.*
+!.env.example
+check-*.mjs
+fix-*.mjs
+patch-*.mjs
+test-mail.mjs
+list-storage.mjs
+*.bak

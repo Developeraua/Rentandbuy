@@ -1,0 +1,7 @@
+<svg viewBox="0 0 600 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RentandBuy logo">
+  <text x="0" y="112" font-family="Poppins, Inter, Arial, sans-serif" font-weight="800" font-size="104" letter-spacing="-2">
+    <tspan fill="#1E5AA8">Renta</tspan><tspan fill="#3D4145">ndBuy</tspan>
+  </text>
+  <path d="M 268 100 C 282 86, 294 72, 310 56" stroke="#3D4145" stroke-width="11" fill="none" stroke-linecap="round"/>
+  <polygon points="310,42 326,42 326,58" fill="#3D4145"/>
+</svg>
