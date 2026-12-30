@@ -1,4 +1,5 @@
-import { pgTable, serial, text, integer, timestamp, boolean, uniqueIndex, jsonb } from "drizzle-orm/pg-core";
+import { pgTable, serial, text, integer, timestamp,
+  boolean, uniqueIndex, jsonb } from "drizzle-orm/pg-core";
 
 export const users = pgTable("users", {
   id: serial("id").primaryKey(),
@@ -71,6 +72,7 @@ export const bookingRequests = pgTable("booking_requests", {
   notifyAt: text("notify_at").default(""),
   status: text("status").notNull().default("new"), // new | contacted | closed
   isRead: boolean("is_read").default(false),
+  served: boolean("served").notNull().default(false),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
