@@ -79,7 +79,7 @@ export async function maybePurgeExpired() {
   try { return await purgeExpiredListings(); } catch { return null; }
 }
 
-/** Extend a listing's expiry by 7 days from right now. */
+/** Extend a listing's expiry by 30 days from right now. */
 export async function renewListing(id: number) {
   const next = expiryDateFrom(new Date());
   const [row] = await db.update(listings).set({ expiresAt: next }).where(eq(listings.id, id)).returning();

@@ -100,7 +100,7 @@ export async function POST(req: Request) {
   const mediaUrls = Array.isArray(b.mediaUrls) && b.mediaUrls.filter(Boolean).length ? b.mediaUrls.filter(Boolean) : [fallback[0]];
 
   // EXPIRY: the insert never sends expires_at, so the database default
-  // (now() + interval '7 days') applies to every new property/accommodation.
+  // (now() + interval '30 days') applies to every new property/accommodation.
   // The admin is never asked for a date.
   // Products are explicitly excluded from auto-expiry by setting NULL.
   const values: Record<string, any> = {
@@ -109,7 +109,7 @@ export async function POST(req: Request) {
     waterSource: b.waterSource || "", electricitySource: b.electricitySource || "", size: b.size || "",
     description: b.description || "", mediaUrls,
   };
-  // Hotels and products are exempt from the 7-day auto-delete: force NULL so
+  // Hotels and products are exempt from the 30-day auto-delete: force NULL so
   // they can never be swept, regardless of the database default.
   if (!isExpiringCategory(b.category)) values.expiresAt = null;
 

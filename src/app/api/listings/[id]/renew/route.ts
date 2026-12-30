@@ -7,7 +7,7 @@ import { renewListing } from "@/lib/expiry";
 
 export const dynamic = "force-dynamic";
 
-/** POST /api/listings/:id/renew — extend expiry by 7 days from today. */
+/** POST /api/listings/:id/renew — extend expiry by 30 days from today. */
 export async function POST(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   await ensureSeed();
   const user = await getCurrentUser();

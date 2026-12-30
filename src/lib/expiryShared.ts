@@ -1,10 +1,10 @@
 // Client-safe expiry helpers (no database imports — usable in browser components).
 
 /** How long an admin-uploaded property/accommodation stays live. */
-export const EXPIRY_DAYS = 7;
+export const EXPIRY_DAYS = 30;
 export const EXPIRY_MS = EXPIRY_DAYS * 24 * 60 * 60 * 1000;
 
-/** True if this category should auto-expire after 7 days.
+/** True if this category should auto-expire after 30 days.
  *  Hotels and products are exempt — they never auto-delete. */
 export const isExpiringCategory = (category: string) =>
   category === "accommodation" || category === "property";

@@ -8,7 +8,7 @@ export const CATEGORIES: CategoryKey[] = ["accommodation", "hotel", "property", 
 
 export const isCategory = (c: any): c is CategoryKey => CATEGORIES.includes(c);
 
-/** Categories whose uploads are NOT auto-deleted after 7 days. */
+/** Categories whose uploads are NOT auto-deleted after 30 days. */
 export const NEVER_EXPIRE_CATEGORIES: CategoryKey[] = ["hotel", "product"];
 
 /** ID-number prefix per category, e.g. RAB-HTL-0001 */

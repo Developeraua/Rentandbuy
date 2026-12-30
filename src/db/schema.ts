@@ -30,7 +30,7 @@ export const listings = pgTable("listings", {
   mediaUrls: jsonb("media_urls").$type<string[]>().default([]),
   isFeatured: boolean("is_featured").default(false),
   createdAt: timestamp("created_at").defaultNow().notNull(),
-  // Auto-expiry: admin-uploaded properties/accommodations live for 7 days.
+  // Auto-expiry: admin-uploaded properties/accommodations live for 30 days.
   // NULL = never expires (vendor uploads, products).
   expiresAt: timestamp("expires_at", { withTimezone: true }),
 });

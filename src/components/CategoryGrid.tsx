@@ -153,7 +153,7 @@ export default function CategoryGrid({ category }: { category: string }) {
                 <div className="flex items-center gap-3 bg-amber-50 border-2 border-amber-300 text-amber-900 rounded-2xl px-4 py-3">
                   <Clock size={20} className="shrink-0" />
                   <p className="text-xs font-semibold">
-                    <b>Auto-expires after 7 days.</b> This listing will be permanently deleted one week from upload  - ” no date to enter. Renew anytime from the Admin Dashboard.
+                    <b>Auto-expires after 30 days.</b> This listing will be permanently deleted one week from upload  - ” no date to enter. Renew anytime from the Admin Dashboard.
                   </p>
                 </div>
               )}
