@@ -59,6 +59,7 @@ export async function PATCH(req: Request) {
   const patch: any = {};
   if (b.status) patch.status = b.status;
   if (b.isRead !== undefined) patch.isRead = !!b.isRead;
+  if (b.served !== undefined) { if (user.role !== "super_admin") return Response.json({ error: "Admin only" }, { status: 403 }); patch.served = !!b.served; patch.isRead = true; }
   const [row] = await db.update(bookingRequests).set(patch).where(eq(bookingRequests.id, Number(b.id))).returning();
   return Response.json({ request: row });
 }
