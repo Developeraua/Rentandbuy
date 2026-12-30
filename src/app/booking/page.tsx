@@ -9,7 +9,7 @@ export default function BookingPage() {
   const router = useRouter();
   const [user, setUser] = useState<any>(undefined);
   const [fee, setFee] = useState(500);
-  const [form, setForm] = useState({ name: "", type: "Accommodation", description: "", location: "", priceMin: "", priceMax: "", notifyAt: "" });
+  const [form, setForm] = useState({ name: "", phone: "", type: "Accommodation", description: "", location: "", priceMin: "", priceMax: "", notifyAt: "" });
   const [done, setDone] = useState<any>(null);
   const [err, setErr] = useState("");
   const [needsPay, setNeedsPay] = useState(false);
@@ -22,13 +22,13 @@ export default function BookingPage() {
     ]).then(([me, se]) => {
       setUser(me.user ?? null);
       if (se.settings?.booking_fee) setFee(Number(se.settings.booking_fee) || 2000);
-      if (me.user) setForm(f => ({ ...f, name: me.user.name }));
+      if (me.user) setForm(f => ({ ...f, name: me.user.name, phone: me.user.phone || "" }));
     }).catch(() => setUser(null));
   }, []);
 
   if (user === undefined) return <div className="grid place-items-center py-32"><Loader2 className="animate-spin text-[#1E40AF]" size={36} /></div>;
 
-  const isValid = form.name.trim().length >= 2;
+  const isValid = form.name.trim().length >= 2 && form.phone.replace(/\D/g, "").length >= 7;
 
   const submitWithReference = async (payment: any) => {
     setLoading(true); setErr("");
@@ -69,7 +69,7 @@ export default function BookingPage() {
             <p className="mt-3 inline-flex items-center gap-2 bg-white border border-[#1E40AF]/30 rounded-full px-4 py-2 text-sm font-bold text-[#1E40AF]">Payment ref: {done.paidReference}</p>
             <p className="text-xs text-slate-600 mt-3">{done.guest ? "Guest booking confirmed  - ” our team will contact you at the details you provided. No account needed." : "This request is also saved to your account."}</p>
             <div className="flex flex-wrap justify-center gap-3 mt-6">
-              <button onClick={() => { setDone(null); setNeedsPay(false); setForm({ name: user?.name || "", type: "Accommodation", description: "", location: "", priceMin: "", priceMax: "", notifyAt: "" }); }} className="border-2 border-[#1E40AF] text-[#1E40AF] font-bold px-6 py-3 rounded-full hover:bg-white">Submit another</button>
+              <button onClick={() => { setDone(null); setNeedsPay(false); setForm({ name: user?.name || "", phone: user?.phone || "", type: "Accommodation", description: "", location: "", priceMin: "", priceMax: "", notifyAt: "" }); }} className="border-2 border-[#1E40AF] text-[#1E40AF] font-bold px-6 py-3 rounded-full hover:bg-white">Submit another</button>
               {user ? (
                 <button onClick={() => router.push(user.role === "vendor" ? "/dashboard/vendor" : user.role === "super_admin" ? "/dashboard/admin" : "/dashboard")} className="bg-[#1E40AF] hover:bg-[#2563EB] text-white font-bold px-6 py-3 rounded-full">View My Dashboard</button>
               ) : (
@@ -86,7 +86,7 @@ export default function BookingPage() {
               <input required className={inp + " mt-1.5"} placeholder="Full name" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
             </div>
             <div>
-              <label className="text-sm font-bold text-[#1E40AF]">Type of request *</label>
+              <div><label className="text-sm font-bold text-[#1E40AF]">Phone number * (admin will contact you on this)</label><input required type="tel" className={inp + " mt-1.5"} placeholder="e.g. 0803 000 0000" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} /></div><label className="text-sm font-bold text-[#1E40AF]">Type of request *</label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-1.5">
                 {["Accommodation", "Property", "Product", "Other"].map(t => (
                   <button type="button" key={t} onClick={() => setForm({ ...form, type: t })} className={`rounded-2xl py-3 font-bold text-sm border-2 transition ${form.type === t ? "bg-[#1E40AF] text-white border-[#1E40AF] shadow-lg shadow-blue-800/25" : "border-[#E6F0FF] text-[#1E40AF] hover:border-[#1E40AF]/50 bg-white"}`}>{t}</button>

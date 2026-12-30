@@ -62,6 +62,7 @@ export const bookingRequests = pgTable("booking_requests", {
   id: serial("id").primaryKey(),
   userId: integer("user_id").references(() => users.id),
   name: text("name").notNull(),
+  phone: text("phone").notNull().default(""),
   type: text("type").notNull(),
   description: text("description").default(""),
   location: text("location").default(""),
