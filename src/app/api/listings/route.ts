@@ -111,7 +111,7 @@ export async function POST(req: Request) {
   };
   // Hotels and products are exempt from the 30-day auto-delete: force NULL so
   // they can never be swept, regardless of the database default.
-  if (!isExpiringCategory(b.category)) values.expiresAt = null;
+  if (user.role === "super_admin" || !isExpiringCategory(b.category)) values.expiresAt = null; else values.expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
 
   // Auto-assign a unique ID number (RAB-ACC/PROP/PRD-####) at upload time.
   const row = await insertWithCode(values);
