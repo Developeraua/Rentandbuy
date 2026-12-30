@@ -126,7 +126,7 @@ export default function VendorDashboard() {
                 bookings.map((b: any) => (
                   <div key={b.id} className={`border-2 rounded-2xl p-4.5 p-4 ${b.isRead ? "border-[#E6F0FF] bg-white" : "border-[#1E40AF]/40 bg-[#E6F0FF]/50"}`}>
                     <div className="flex flex-wrap items-center gap-2 justify-between">
-                      <p className="font-bold text-[#1E40AF]">{b.name} <span className="text-xs font-semibold text-slate-600"> - ¢ {b.type}  - ¢ {new Date(b.createdAt).toLocaleString("en-NG")}</span></p>
+                      <p className="font-bold text-[#1E40AF]">{b.name}{b.phone ? " - " + b.phone : ""} <span className="text-xs font-semibold text-slate-600"> - ¢ {b.type}  - ¢ {new Date(b.createdAt).toLocaleString("en-NG")}</span></p>
                       <span className={`text-[11px] font-black px-2.5 py-1 rounded-full ${b.status === "new" ? "bg-[#1E40AF] text-white" : b.status === "contacted" ? "bg-amber-400 text-amber-950" : "bg-emerald-500 text-white"}`}>{b.status.toUpperCase()}</span>
                     </div>
                     <p className="text-sm text-slate-800 mt-1.5 leading-relaxed">{b.description || " - ”"}</p>

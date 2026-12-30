@@ -242,7 +242,7 @@ export default function AdminDashboard() {
             <div className="grid gap-3">
               {bookings.length === 0 ? <p className="text-center text-slate-700 py-10">No booking requests yet.</p> : bookings.map((b: any) => (
                 <div key={b.id} className={`border-2 rounded-2xl p-4 ${b.isRead ? "border-[#E6F0FF]" : "border-[#1E40AF]/40 bg-[#E6F0FF]/50"}`}>
-                  <div className="flex flex-wrap justify-between gap-2"><p className="font-bold text-[#1E40AF]">{b.name} <span className="text-xs text-slate-600 font-semibold"> - ¢ {b.type}  - ¢ {new Date(b.createdAt).toLocaleString("en-NG")}</span></p><span className={`text-[11px] font-black px-2.5 py-1 rounded-full ${b.status === "new" ? "bg-[#1E40AF] text-white" : b.status === "contacted" ? "bg-amber-400 text-amber-950" : "bg-emerald-500 text-white"}`}>{b.status.toUpperCase()}</span></div>
+                  <div className="flex flex-wrap justify-between gap-2"><p className="font-bold text-[#1E40AF]">{b.name}{b.phone ? " - " + b.phone : ""} <span className="text-xs text-slate-600 font-semibold"> - ¢ {b.type}  - ¢ {new Date(b.createdAt).toLocaleString("en-NG")}</span></p><span className={`text-[11px] font-black px-2.5 py-1 rounded-full ${b.status === "new" ? "bg-[#1E40AF] text-white" : b.status === "contacted" ? "bg-amber-400 text-amber-950" : "bg-emerald-500 text-white"}`}>{b.status.toUpperCase()}</span></div>
                   <p className="text-sm text-slate-800 mt-1">{b.description}</p>
                   <p className="text-xs text-slate-700 mt-1 font-medium">{b.location ? `ðŸ“ ${b.location}  - ¢ ` : ""}{Number(b.priceMax) ? `${naira(b.priceMin)}  - “ ${naira(b.priceMax)}` : ""}</p>
                   <div className="flex flex-wrap gap-2 mt-3">
