@@ -1,4 +1,5 @@
 import { db } from "@/db";
+import { notifyAdmins } from "@/lib/notify";
 import { bookingRequests, users, payments } from "@/db/schema";
 import { eq, desc } from "drizzle-orm";
 import { getCurrentUser } from "@/lib/auth";
@@ -48,6 +49,7 @@ export async function POST(req: Request) {
     notifyAt: b.notifyAt || payload.notifyAt || "", status: "new", isRead: false,
   }).returning();
   void bypass;
+  await notifyAdmins("New booking request", row.name + " requested " + row.type + ".", "/dashboard/admin");
   return Response.json({ request: row, paidReference: pay.reference, guest: !user }, { status: 201 });
 }
 

@@ -1,4 +1,5 @@
 import { db } from "@/db";
+import { notifyAdmins } from "@/lib/notify";
 import { payments, unlocks } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { getCurrentUser } from "@/lib/auth";
@@ -44,6 +45,7 @@ export async function POST(req: Request) {
       return Response.json({ error: "Paystack verification failed or amount mismatch." }, { status: 400 });
   } catch { return Response.json({ error: "Could not reach Paystack to verify." }, { status: 502 }); }
   const verified = await markVerified(p);
+  await notifyAdmins("Payment verified", "NGN " + Number(verified.amount).toLocaleString() + " - " + verified.purpose + " (" + verified.reference + ").", "/dashboard/admin");
   return Response.json({ ok: true, payment: verified });
 }
 

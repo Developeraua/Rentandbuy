@@ -1,4 +1,5 @@
 import { db } from "@/db";
+import { notifyUser } from "@/lib/notify";
 import { users } from "@/db/schema";
 import { eq, desc } from "drizzle-orm";
 import { getCurrentUser } from "@/lib/auth";

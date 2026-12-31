@@ -1,4 +1,5 @@
 import { db } from "@/db";
+import { notifyAdmins } from "@/lib/notify";
 import { listings, users, unlocks, payments } from "@/db/schema";
 import {eq, desc, and, asc, sql } from "drizzle-orm";
 import { getCurrentUser } from "@/lib/auth";
@@ -117,5 +118,6 @@ export async function POST(req: Request) {
   const row = await insertWithCode(values);
   // Consume the upload-fee credit only after the listing is successfully created.
   if (feeCreditId) await db.update(payments).set({ consumed: true }).where(eq(payments.id, feeCreditId));
+  if (user.role === "vendor") await notifyAdmins("New listing uploaded", row.listingCode + " - " + row.nameType + " (" + row.category + ") in " + row.location + " by " + user.name + ".", "/dashboard/admin");
   return Response.json({ listing: row, idNumber: row.listingCode }, { status: 201 });
 }

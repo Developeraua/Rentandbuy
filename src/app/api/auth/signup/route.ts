@@ -1,4 +1,5 @@
 import { db } from "@/db";
+import { notifyAdmins } from "@/lib/notify";
 import { users } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { hashPassword, setAuthCookie, roleHome } from "@/lib/auth";
