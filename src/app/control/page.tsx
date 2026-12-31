@@ -146,20 +146,20 @@ export default function ControlPage() {
   const togglePaywall = async (key: string, current: string) => {
     const next = current === "0" ? "1" : "0";
     const r = await fetch("/api/settings", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ [key]: next }) });
-    if (r.ok) { setMsg(next === "0" ? "âœ“ Payment bypassed  - ” this category is now FREE for everyone." : "âœ“ Payment gateway re-enabled for this category."); await load(); }
+    if (r.ok) { setMsg(next === "0" ? "œ“ Payment bypassed  - ” this category is now FREE for everyone." : "œ“ Payment gateway re-enabled for this category."); await load(); }
   };
   const delBooking = async (id: number) => {
     if (!confirm("Delete this booking request? (Do this once the request has been served)")) return;
-    await fetch(`/api/bookings?id=${id}`, { method: "DELETE" }); setMsg("âœ“ Booking request removed."); await load();
+    await fetch(`/api/bookings?id=${id}`, { method: "DELETE" }); setMsg("œ“ Booking request removed."); await load();
   };
   const patchAdmin = async (id: number, status: string, label: string) => {
     const r = await fetch("/api/admin/users", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, status }) });
-    const d = await r.json(); setMsg(r.ok ? `âœ“ Admin ${label}.` : d.error || "Action failed"); await load();
+    const d = await r.json(); setMsg(r.ok ? `œ“ Admin ${label}.` : d.error || "Action failed"); await load();
   };
   const delAdmin = async (id: number, name: string) => {
     if (!confirm(`Permanently delete admin account "${name}"?`)) return;
     const r = await fetch(`/api/admin/users?id=${id}`, { method: "DELETE" });
-    const d = await r.json(); setMsg(r.ok ? "âœ“ Admin account deleted." : d.error || "Delete failed"); await load();
+    const d = await r.json(); setMsg(r.ok ? "œ“ Admin account deleted." : d.error || "Delete failed"); await load();
   };
 
   const statusBadge = (s: string) => s === "active" ? "bg-emerald-100 text-emerald-700" : s === "pending" ? "bg-amber-100 text-amber-700" : "bg-red-100 text-red-700";
@@ -246,9 +246,9 @@ export default function ControlPage() {
               </button>
               {redeemErr && <p className="text-sm font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5">{redeemErr}</p>}
               {redeemMsg && <p className="text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2.5">
-                {redeemMsg}{unlockedListingId && <>  - ” <a href={`/listings/${unlockedListingId}`} className="underline font-bold">open the listing â†’</a></>}
+                {redeemMsg}{unlockedListingId && <>  - ” <a href={`/listings/${unlockedListingId}`} className="underline font-bold">open the listing †’</a></>}
               </p>}
-              <p className="text-[11px] text-slate-600">Already-used keys are rejected with an "expired -  message. Ambiguous characters (Oâ†”0, I/Lâ†”1) are auto-corrected.</p>
+              <p className="text-[11px] text-slate-600">Already-used keys are rejected with an "expired -  message. Ambiguous characters (O†”0, I/L†”1) are auto-corrected.</p>
             </div>
           </div>
 

@@ -115,7 +115,7 @@ export default function CategoryGrid({ category }: { category: string }) {
         <div className="bg-white border-2 border-[#E6F0FF] rounded-3xl p-4 shadow-sm grid sm:grid-cols-4 gap-3 mb-8">
           <label className="flex items-center gap-2 rounded-xl bg-[#E6F0FF]/60 px-3"><Search size={17} className="text-[#1E40AF]" /><input value={q} onChange={e => { setQ(e.target.value); setPage(1); }} placeholder="Search name..." className="bg-transparent outline-none py-3 text-sm w-full" /></label>
           <label className="flex items-center gap-2 rounded-xl bg-[#E6F0FF]/60 px-3"><MapPin size={17} className="text-[#1E40AF]" /><select value={loc} onChange={e => { setLoc(e.target.value); setPage(1); }} className="bg-transparent outline-none py-3 text-sm w-full"><option value="">All locations</option>{locations.map(l => <option key={l}>{l}</option>)}</select></label>
-          <input type="number" value={maxPrice} onChange={e => { setMaxPrice(e.target.value); setPage(1); }} placeholder="Max price (Ã¢ - šÂ¦)" className="rounded-xl bg-[#E6F0FF]/60 px-4 py-3 text-sm outline-none" />
+          <input type="number" value={maxPrice} onChange={e => { setMaxPrice(e.target.value); setPage(1); }} placeholder="Max price (Ã¢ - š¦)" className="rounded-xl bg-[#E6F0FF]/60 px-4 py-3 text-sm outline-none" />
           <p className="flex items-center justify-center text-sm font-bold text-[#1E40AF]">{filtered.length} listing{filtered.length !== 1 ? "s" : ""} found</p>
         </div>
 
@@ -171,7 +171,7 @@ export default function CategoryGrid({ category }: { category: string }) {
                 {category === "product" && <input className={inp} placeholder={"Type / Model (e.g. Electronics)"} value={form.productType} onChange={e => setForm({ ...form, productType: e.target.value })} />}
                 {category === "property" && <input className={inp} placeholder="Size (e.g. 650 sqm plot)" value={form.size} onChange={e => setForm({ ...form, size: e.target.value })} />}
                 <div className="grid sm:grid-cols-2 gap-3">
-                  <input required type="number" min={1} className={inp} placeholder="Price (Ã¢ - šÂ¦) *" value={form.price} onChange={e => setForm({ ...form, price: e.target.value })} />
+                  <input required type="number" min={1} className={inp} placeholder="Price (Ã¢ - š¦) *" value={form.price} onChange={e => setForm({ ...form, price: e.target.value })} />
                   <input required className={inp} placeholder="Location * (e.g. GRA, Bauchi)" value={form.location} onChange={e => setForm({ ...form, location: e.target.value })} />
                 </div>
                 {(category === "accommodation" || category === "hotel") && <div className="grid sm:grid-cols-2 gap-3">

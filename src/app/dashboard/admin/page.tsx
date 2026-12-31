@@ -65,7 +65,7 @@ export default function AdminDashboard() {
   if (user.status !== "active") return (
     <div className="min-h-[70vh] grid place-items-center px-4 text-center">
       <div className="max-w-md bg-white border-2 border-[#E6F0FF] rounded-[2rem] p-8 shadow-xl">
-        <p className="text-4xl">â³</p>
+        <p className="text-4xl">³</p>
         <h1 className="font-display font-black text-2xl text-[#0F172A] mt-3">{user.status === "pending" ? "Awaiting verification" : "Account restricted"}</h1>
         <p className="text-slate-700 mt-2">{user.status === "pending" ? "Your Super Admin account is pending verification. The root Super Admin must verify you from the Control Center before you get admin access." : "Your admin account has been restricted. Contact the root Super Admin."}</p>
         <button onClick={() => router.push("/")} className="mt-5 bg-[#1E40AF] hover:bg-[#2563EB] text-white font-bold px-7 py-3 rounded-full">Back to Home</button>
@@ -78,14 +78,14 @@ export default function AdminDashboard() {
   const filteredListings = expiryFilter === "all"
     ? listings
     : listings.filter((l: any) => expiryState(l.expiresAt).state === expiryFilter);
-  const patchUser = async (id: number, patch: any) => { await fetch("/api/admin/users", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, ...patch }) }); setMsg("User updated âœ“"); load(); };
+  const patchUser = async (id: number, patch: any) => { await fetch("/api/admin/users", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, ...patch }) }); setMsg("User updated œ“"); load(); };
   const delUser = async (id: number, name: string) => { if (!confirm(`Delete user ${name} permanently?`)) return; const r = await fetch(`/api/admin/users?id=${id}`, { method: "DELETE" }); const d = await r.json(); setMsg(r.ok ? "User deleted" : d.error); load(); };
   const delListing = async (id: number) => { if (!confirm("Delete this listing?")) return; await fetch(`/api/listings/${id}`, { method: "DELETE" }); load(); };
   const toggleFeatured = async (l: any) => { await fetch(`/api/listings/${l.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ isFeatured: !l.isFeatured }) }); load(); };
   const renewListing = async (l: any) => {
     const r = await fetch(`/api/listings/${l.id}/renew`, { method: "POST" });
     const d = await r.json();
-    setMsg(r.ok ? `âœ“ ${l.listingCode || `#${l.id}`} renewed  - ” ${d.message}` : d.error || "Renew failed");
+    setMsg(r.ok ? `œ“ ${l.listingCode || `#${l.id}`} renewed  - ” ${d.message}` : d.error || "Renew failed");
     load();
   };
   const setBooking = async (id: number, patch: any) => { await fetch("/api/bookings", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, ...patch }) }); load(); };
@@ -95,7 +95,7 @@ export default function AdminDashboard() {
   const saveSettings = async (e: React.FormEvent) => {
     e.preventDefault();
     const r = await fetch("/api/settings", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(settings) });
-    if (r.ok) setMsg("âœ“ Site settings saved  - ” fees, emails & social links updated everywhere.");
+    if (r.ok) setMsg("œ“ Site settings saved  - ” fees, emails & social links updated everywhere.");
   };
   async function loadFounderPhoto() {
     try { const d = await fetch("/api/founder-photo").then(r => r.json()); setFounderPhoto(d.photo || ""); } catch {}
@@ -110,7 +110,7 @@ export default function AdminDashboard() {
     setFpSaving(true);
     const r = await fetch("/api/founder-photo", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ photo: founderPhoto }) });
     const d = await r.json();
-    setMsg(r.ok ? "âœ“ Founder photo saved  - ” it now shows on the About page and Meet the Admin." : d.error || "Save failed");
+    setMsg(r.ok ? "œ“ Founder photo saved  - ” it now shows on the About page and Meet the Admin." : d.error || "Save failed");
     setFpSaving(false);
   };
   const onPartnerFile = (fl: FileList | null) => {
@@ -123,13 +123,13 @@ export default function AdminDashboard() {
     e.preventDefault(); setPSaving(true);
     const r = await fetch("/api/partners", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(pForm) });
     const d = await r.json();
-    setMsg(r.ok ? "âœ“ Partner logo uploaded  - ” it now appears above the footer." : d.error || "Upload failed");
+    setMsg(r.ok ? "œ“ Partner logo uploaded  - ” it now appears above the footer." : d.error || "Upload failed");
     if (r.ok) setPForm({ name: "", note: "", imageUrl: "" });
     setPSaving(false); load();
   };
   const delPartner = async (id: number, name: string) => {
     if (!confirm(`Remove partner "${name}" from the site?`)) return;
-    await fetch(`/api/partners?id=${id}`, { method: "DELETE" }); setMsg("âœ“ Partner removed."); load();
+    await fetch(`/api/partners?id=${id}`, { method: "DELETE" }); setMsg("œ“ Partner removed."); load();
   };
 
   const tabs: { k: Tab; l: string; icon: any }[] = [
@@ -178,7 +178,7 @@ export default function AdminDashboard() {
               <div className="grid gap-3">
                 <h3 className="font-display font-bold text-[#0F172A]">Quick actions</h3>
                 {[["Manage users & vendors", "users"], ["Review booking requests", "bookings"], ["Edit fees & socials", "settings"], ["Export database (JSON/CSV)", "database"]].map(([l, k]) => (
-                  <button key={k} onClick={() => setTab(k as Tab)} className="text-left bg-[#1E40AF] hover:bg-[#2563EB] text-white font-bold rounded-2xl px-5 py-3.5 shadow-lg shadow-blue-800/20">{l} â†’</button>
+                  <button key={k} onClick={() => setTab(k as Tab)} className="text-left bg-[#1E40AF] hover:bg-[#2563EB] text-white font-bold rounded-2xl px-5 py-3.5 shadow-lg shadow-blue-800/20">{l} †’</button>
                 ))}
               </div>
             </div>
@@ -262,7 +262,7 @@ export default function AdminDashboard() {
                 <div key={m.id} className={`border-2 rounded-2xl p-4 ${m.isRead ? "border-[#E6F0FF]" : "border-[#1E40AF]/40 bg-[#E6F0FF]/50"}`}>
                   <p className="font-bold text-[#1E40AF]">{m.name} {m.subject ? <span className="text-slate-600 font-semibold text-xs"> - ¢ {m.subject}</span> : null} <span className="text-xs text-slate-600"> - ¢ {new Date(m.createdAt).toLocaleString("en-NG")}</span></p>
                   <p className="text-sm text-slate-800 mt-1">{m.message}</p>
-                  <p className="text-xs text-slate-700 mt-1">{m.tel ? `ðŸ“ž ${m.tel} ` : ""}{m.email ? `âœ‰ ${m.email}` : ""}</p>
+                  <p className="text-xs text-slate-700 mt-1">{m.tel ? `ðŸ“ž ${m.tel} ` : ""}{m.email ? `œ‰ ${m.email}` : ""}</p>
                   <div className="flex gap-2 mt-3">
                     {!m.isRead && <button onClick={() => readMsg(m.id)} className="flex items-center gap-1 text-xs font-bold bg-white border-2 border-[#E6F0FF] text-[#1E40AF] px-3 py-2 rounded-full"><MailOpen size={14} /> Mark read</button>}
                     <button onClick={() => delMsg(m.id)} className="flex items-center gap-1 text-xs font-bold bg-red-50 text-red-600 px-3 py-2 rounded-full"><Trash2 size={14} /> Delete</button>

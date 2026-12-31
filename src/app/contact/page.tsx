@@ -33,7 +33,7 @@ export default async function ContactPage() {
           </a>
           <a href={`https://wa.me/2349068865057?text=${encodeURIComponent("Hello RENTANDBUY, I need help finding a property/product in Bauchi.")}`} target="_blank" rel="noreferrer" className="flex items-center gap-4 bg-emerald-500 hover:bg-emerald-600 text-white rounded-3xl p-5 shadow-lg shadow-emerald-500/25 transition">
             <span className="w-12 h-12 rounded-2xl bg-white/20 grid place-items-center shrink-0"><WhatsAppIcon size={22} /></span>
-            <span><span className="block text-xs font-bold text-white/85">WHATSAPP US</span><span className="font-display font-black text-xl">Chat instantly â†’</span></span>
+            <span><span className="block text-xs font-bold text-white/85">WHATSAPP US</span><span className="font-display font-black text-xl">Chat instantly †’</span></span>
           </a>
           <div className="bg-white border-2 border-[#E6F0FF] rounded-3xl p-5 grid gap-3">
             <a href="mailto:rentandbuysite@gmail.com" className="flex items-center gap-3 font-semibold text-[#1E40AF] hover:text-[#1E40AF] text-sm sm:text-base"><span className="w-10 h-10 rounded-xl bg-[#E6F0FF] grid place-items-center text-[#1E40AF] shrink-0"><Mail size={18} /></span> rentandbuysite@gmail.com</a>

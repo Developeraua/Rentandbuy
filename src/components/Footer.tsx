@@ -55,7 +55,7 @@ export default async function Footer() {
       </div>
       <div className="border-t border-white/15">
         <div className="max-w-7xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-white/90">
-          <p>Â© 2026 RENTANDBUY. All rights reserved.</p>
+          <p>© 2026 RENTANDBUY. All rights reserved.</p>
           <p>Developed by <span className="text-white font-bold">Dikko Devs</span> • <a href="tel:+2349068865057" className="text-white font-bold hover:underline">09068865057</a></p>
         </div>
       </div>

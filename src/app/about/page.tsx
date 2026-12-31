@@ -30,7 +30,7 @@ export default async function AboutPage() {
       {/* FOUNDER */}
       <section className="max-w-7xl mx-auto px-4 py-16 grid lg:grid-cols-5 gap-10 items-start">
         <div className="lg:col-span-2 text-center">
-          {/* Founder photo  - ” uploaded by the Super Admin (Admin Dashboard â†’ Site Settings) */}
+          {/* Founder photo  - ” uploaded by the Super Admin (Admin Dashboard †’ Site Settings) */}
           <div className="relative rounded-[2rem] overflow-hidden border-4 border-[#E6F0FF] shadow-2xl shadow-blue-900/10 bg-gradient-to-br from-[#1E40AF] to-[#1E40AF] aspect-[4/5] grid place-items-center">
             {founderPhoto ? (
               <>
@@ -45,7 +45,7 @@ export default async function AboutPage() {
                 <div className="w-28 h-28 mx-auto rounded-full bg-white/20 border-4 border-white/40 grid place-items-center font-display font-black text-4xl">AU</div>
                 <p className="font-display font-black text-2xl mt-4">Aliyu Usman</p>
                 <p className="text-white/80 text-sm font-semibold">Founder & Super Admin</p>
-                <p className="text-[11px] text-white/80 mt-2">[ Founder photo  - ” Super Admin can upload it in Admin Dashboard â†’ Site Settings ]</p>
+                <p className="text-[11px] text-white/80 mt-2">[ Founder photo  - ” Super Admin can upload it in Admin Dashboard †’ Site Settings ]</p>
                 {isAdminViewer && (
                   <Link href="/dashboard/admin?tab=settings#founder-photo" className="mt-4 inline-flex items-center gap-2 bg-white text-[#1E40AF] font-bold text-sm px-5 py-2.5 rounded-full hover:bg-[#E6F0FF] transition">
                     <ArrowRight size={16} /> Upload founder photo now

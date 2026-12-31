@@ -37,7 +37,7 @@ export default function UserDashboard() {
   const saveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
     const r = await fetch("/api/auth/profile", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(profile) });
-    const d = await r.json(); setMsg(r.ok ? "Profile saved âœ“" : d.error || "Failed"); if (r.ok) setUser(d.user);
+    const d = await r.json(); setMsg(r.ok ? "Profile saved œ“" : d.error || "Failed"); if (r.ok) setUser(d.user);
   };
   const inp = "w-full rounded-xl border-2 border-[#E6F0FF] focus:border-[#1E40AF] outline-none px-3.5 py-2.5 text-sm bg-white";
 
@@ -65,7 +65,7 @@ export default function UserDashboard() {
           <section className="lg:col-span-2 bg-white border-2 border-[#E6F0FF] rounded-[2rem] shadow-xl shadow-blue-900/5 p-6">
             <h2 className="font-display font-bold text-xl text-[#0F172A] flex items-center gap-2"><CalendarCheck className="text-[#1E40AF]" size={20} /> My Booking Requests</h2>
             <div className="grid gap-3 mt-4">
-              {bookings.length === 0 ? <p className="text-sm text-slate-700 py-6 text-center">No requests yet. <Link href="/booking" className="font-bold text-[#1E40AF] hover:underline">Submit your first booking â†’</Link></p> :
+              {bookings.length === 0 ? <p className="text-sm text-slate-700 py-6 text-center">No requests yet. <Link href="/booking" className="font-bold text-[#1E40AF] hover:underline">Submit your first booking †’</Link></p> :
                 bookings.map((b: any) => (
                   <div key={b.id} className="border-2 border-[#E6F0FF] rounded-2xl p-4">
                     <div className="flex justify-between gap-2 flex-wrap"><p className="font-bold text-[#1E40AF]">{b.type} Request <span className="text-xs text-slate-600"> - ¢ {new Date(b.createdAt).toLocaleDateString("en-NG")}</span></p>
@@ -79,7 +79,7 @@ export default function UserDashboard() {
             <h2 className="font-display font-bold text-xl text-[#0F172A] flex items-center gap-2 mt-8"><LockOpen className="text-[#1E40AF]" size={20} /> My Unlocked Listings</h2>
             <div className="grid gap-2.5 mt-4">
               {unlocks.length === 0 ? <p className="text-sm text-slate-700">Nothing unlocked yet  - ” open any listing and pay the service fee to see its photos & vendor phone.</p> :
-                unlocks.map((u: any) => <Link key={u.id} href={`/listings/${u.listingId}`} className="flex items-center justify-between gap-3 bg-[#E6F0FF]/60 hover:bg-[#E6F0FF] rounded-2xl px-4 py-3 font-semibold text-[#1E40AF] text-sm"><span>{titleOf(u.listingId)}</span><span className="text-xs text-emerald-600 font-black">UNLOCKED âœ“</span></Link>)}
+                unlocks.map((u: any) => <Link key={u.id} href={`/listings/${u.listingId}`} className="flex items-center justify-between gap-3 bg-[#E6F0FF]/60 hover:bg-[#E6F0FF] rounded-2xl px-4 py-3 font-semibold text-[#1E40AF] text-sm"><span>{titleOf(u.listingId)}</span><span className="text-xs text-emerald-600 font-black">UNLOCKED œ“</span></Link>)}
             </div>
 
             <h2 className="font-display font-bold text-xl text-[#0F172A] flex items-center gap-2 mt-8"><CreditCard className="text-[#1E40AF]" size={20} /> Payment History</h2>

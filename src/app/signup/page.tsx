@@ -88,7 +88,7 @@ export default function SignUpPage() {
             {form.confirm && (match ? <Check className="absolute right-3.5 top-4 text-emerald-500" size={18} /> : <X className="absolute right-3.5 top-4 text-red-400" size={18} />)}
           </div>
           {mismatch && <p className="text-xs font-semibold text-red-500 -mt-1">Passwords do not match yet.</p>}
-          {match && <p className="text-xs font-semibold text-emerald-600 -mt-1">Passwords match âœ“</p>}
+          {match && <p className="text-xs font-semibold text-emerald-600 -mt-1">Passwords match œ“</p>}
 
           {role === "super_admin" && (
             <div className="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 grid gap-2">

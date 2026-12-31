@@ -46,7 +46,7 @@ export default function VendorDashboard() {
   const saveEdit = async (e: React.FormEvent) => {
     e.preventDefault();
     const r = await fetch(`/api/listings/${edit.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...edit, price: Number(edit.price) }) });
-    if (r.ok) { setEdit(null); setMsg("Listing updated âœ“"); load(); } else setMsg("Update failed");
+    if (r.ok) { setEdit(null); setMsg("Listing updated œ“"); load(); } else setMsg("Update failed");
   };
   const delListing = async (id: number) => { if (!confirm("Delete this listing permanently?")) return; await fetch(`/api/listings/${id}`, { method: "DELETE" }); load(); };
   const setBooking = async (id: number, patch: any) => { await fetch("/api/bookings", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, ...patch }) }); load(); };
@@ -54,7 +54,7 @@ export default function VendorDashboard() {
   const saveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
     const r = await fetch("/api/auth/profile", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(profile) });
-    const d = await r.json(); if (r.ok) { setUser(d.user); setMsg("Profile saved âœ“  - ” this phone now shows under your listings after unlock."); } else setMsg(d.error || "Failed");
+    const d = await r.json(); if (r.ok) { setUser(d.user); setMsg("Profile saved œ“  - ” this phone now shows under your listings after unlock."); } else setMsg(d.error || "Failed");
   };
 
   const inp = "w-full rounded-xl border-2 border-[#E6F0FF] focus:border-[#1E40AF] outline-none px-3.5 py-2.5 text-sm bg-white";
@@ -70,7 +70,7 @@ export default function VendorDashboard() {
           <div>
             <p className="text-[#1E40AF] font-black tracking-widest text-xs">VENDOR DASHBOARD</p>
             <h1 className="font-display font-black text-3xl text-[#0F172A] mt-1">Hello, {user.name.split(" ")[0]} ðŸ‘‹</h1>
-            <p className="text-sm text-slate-700">{user.company || "Vendor"}  - ¢ {user.phone}  - ¢ {uploadCredit ? <span className="font-bold text-emerald-600">Upload fee credit available âœ“</span> : <span className="font-bold text-amber-600">No upload fee credit  - ” pay {naira(Number(settings.vendor_upload_fee || 1000))} before your next upload</span>}</p>
+            <p className="text-sm text-slate-700">{user.company || "Vendor"}  - ¢ {user.phone}  - ¢ {uploadCredit ? <span className="font-bold text-emerald-600">Upload fee credit available œ“</span> : <span className="font-bold text-amber-600">No upload fee credit  - ” pay {naira(Number(settings.vendor_upload_fee || 1000))} before your next upload</span>}</p>
           </div>
           <div className="flex flex-wrap gap-2">
             {!uploadCredit && <PayButton purpose="vendor_upload_fee" amount={Number(settings.vendor_upload_fee || 1000)} label={`Pay ${naira(Number(settings.vendor_upload_fee || 1000))} Upload Fee`} user={user} onPaid={load} className="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-500 text-amber-950 font-black px-5 py-3 rounded-full text-sm shadow-lg" />}

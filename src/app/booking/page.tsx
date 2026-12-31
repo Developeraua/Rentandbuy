@@ -108,7 +108,7 @@ export default function BookingPage() {
               </div>
             </div>
             <div>
-              <label className="text-sm font-bold text-[#1E40AF] flex items-center gap-1.5"><Wallet size={15} className="text-[#1E40AF]" /> Price range (Ã¢ - šÂ¦)</label>
+              <label className="text-sm font-bold text-[#1E40AF] flex items-center gap-1.5"><Wallet size={15} className="text-[#1E40AF]" /> Price range (Ã¢ - š¦)</label>
               <div className="grid grid-cols-2 gap-3 mt-1.5 items-center">
                 <input type="number" min={0} className={inp} placeholder="Min price" value={form.priceMin} onChange={e => setForm({ ...form, priceMin: e.target.value })} />
                 <input type="number" min={0} className={inp} placeholder="Max price" value={form.priceMax} onChange={e => setForm({ ...form, priceMax: e.target.value })} />
