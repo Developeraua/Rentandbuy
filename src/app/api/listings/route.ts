@@ -1,6 +1,6 @@
 import { db } from "@/db";
 import { listings, users, unlocks, payments } from "@/db/schema";
-import { eq, desc, and, asc } from "drizzle-orm";
+import {eq, desc, and, asc, sql } from "drizzle-orm";
 import { getCurrentUser } from "@/lib/auth";
 import { ensureSeed, getSettings } from "@/lib/seed";
 import { FALLBACK_IMAGES } from "@/lib/helpers";
