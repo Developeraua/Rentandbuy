@@ -134,7 +134,7 @@ export default function CategoryGrid({ category }: { category: string }) {
         <div className="fixed inset-0 z-[70] bg-black/55 backdrop-blur-sm overflow-y-auto p-4" onClick={() => setShowUpload(false)}>
           <div className="bg-white rounded-3xl max-w-2xl mx-auto my-6 p-6 sm:p-8 shadow-2xl animate-fadeUp" onClick={e => e.stopPropagation()}>
             <div className="flex items-start justify-between gap-3">
-              <div><h2 className="font-display font-extrabold text-2xl text-[#0F172A]">Upload Data  - ” {META[category].title.slice(0, -1)}</h2><p className="text-xs text-slate-700 mt-1">Vendor fee: <b>{naira(uploadFee)}</b> per upload (admin-configurable). {user.role === "super_admin" ? "Admin uploads are free." : "You'll be prompted to pay if no verified fee credit exists."}</p></div>
+              <div><h2 className="font-display font-extrabold text-2xl text-[#0F172A]">Upload Data  - ” {META[category].title.slice(0, -1)}</h2>{category !== "property" && category !== "accommodation" && (<p className="text-xs text-slate-700 mt-1">Vendor fee: <b>{naira(uploadFee)}</b> per upload (admin-configurable). {user.role === "super_admin" ? "Admin uploads are free." : "You'll be prompted to pay if no verified fee credit exists."}</p>)}</div>
               <button onClick={() => setShowUpload(false)} className="w-9 h-9 grid place-items-center rounded-full bg-[#E6F0FF] text-[#1E40AF] shrink-0"><X /></button>
             </div>
 
