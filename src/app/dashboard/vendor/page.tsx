@@ -23,13 +23,8 @@ export default function VendorDashboard() {
   const [msg, setMsg] = useState("");
 
   const load = async () => {
-    const [me, li, bo, pa, se] = await Promise.all([
-      fetch("/api/auth/me").then(r => r.json()),
-      fetch("/api/listings").then(r => r.json()),
-      fetch("/api/bookings").then(r => r.json()),
-      fetch("/api/payments").then(r => r.json()),
-      fetch("/api/settings").then(r => r.json()),
-    ]);
+    const d = await fetch("/api/vendor/dashboard").then((r) => r.json());
+      const me = { user: d.user }, li = { listings: d.listings }, bo = { requests: d.requests }, pa = { payments: d.payments }, se = { settings: d.settings };
     const u = me.user;
     setUser(u || null);
     if (!u) { router.push("/signin?redirect=/dashboard/vendor"); return; }
