@@ -129,6 +129,7 @@ export default function Navbar() {
               <p className="text-[11px] sm:text-xs font-extrabold text-[#1E40AF] uppercase tracking-[1.4px]">Rent • Buy • Direct</p>
             </div>
 
+            {user?.role === "vendor" && (<div className="px-1 pt-4"><MenuNotificationButton onNavigate={()=>setMenuOpen(false)} /></div>)}
             <p className="px-1 pt-4 pb-2 text-[11px] font-extrabold uppercase tracking-[1.4px] text-[#1E40AF]">Explore RENTANDBUY</p>
             <nav className="grid sm:grid-cols-2 gap-1.5">
               {EXPLORE.map(item => (
@@ -173,7 +174,6 @@ export default function Navbar() {
                     <Link href={dashHref} onClick={() => setMenuOpen(false)} className="inline-flex items-center justify-center gap-2 bg-[#0F172A] hover:bg-[#1E3A8A] text-white font-bold text-[16px] px-5 py-3 rounded-full transition">
                       <LayoutDashboard size={18} /> {dashLabel}
                     </Link>
-                    {user?.role === "vendor" && <MenuNotificationButton onNavigate={()=>setMenuOpen(false)} />}
                 <button type="button" onClick={signout} className="inline-flex items-center justify-center gap-2 bg-red-50 hover:bg-red-100 text-red-600 font-bold text-[16px] px-5 py-3 rounded-full transition">
                       <LogOut size={18} /> Sign Out
                     </button>
