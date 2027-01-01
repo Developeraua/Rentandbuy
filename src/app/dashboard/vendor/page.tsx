@@ -128,10 +128,9 @@ export default function VendorDashboard() {
                     <p className="text-xs text-slate-700 mt-1.5 font-medium">{b.location ? `ðŸ“ ${b.location}  - ¢ ` : ""}{Number(b.priceMin) || Number(b.priceMax) ? `${naira(b.priceMin)}  - “ ${naira(b.priceMax)}  - ¢ ` : ""}{b.notifyAt ? `Notify by: ${new Date(b.notifyAt).toLocaleString("en-NG")}` : ""} {!b.isRead && " - ¢ UNREAD"}</p>
                     <div className="flex flex-wrap gap-2 mt-3">
                       {!b.isRead && <button onClick={() => setBooking(b.id, { isRead: true })} className="flex items-center gap-1 text-xs font-bold bg-white border-2 border-[#E6F0FF] text-[#1E40AF] px-3 py-2 rounded-full"><MailOpen size={14} /> Mark as read</button>}
-                      {b.status !== "contacted" && <button onClick={() => setBooking(b.id, { status: "contacted", isRead: true })} className="flex items-center gap-1 text-xs font-bold bg-amber-400 text-amber-950 px-3 py-2 rounded-full"><Phone size={14} /> Mark Contacted</button>}
-                      {b.status !== "closed" && <button onClick={() => setBooking(b.id, { status: "closed", isRead: true })} className="flex items-center gap-1 text-xs font-bold bg-emerald-500 text-white px-3 py-2 rounded-full"><Check size={14} /> Close</button>}
+                      {b.status !== "contacted" && <button onClick={() => setBooking(b.id, { status: "contacted", isRead: true })} className="flex items-center gap-1 text-xs font-bold bg-amber-400 text-amber-950 px-3 py-2 rounded-full"><Phone size={14} /> Accept Request</button>}
+                      {b.status === "contacted" && <button onClick={() => setBooking(b.id, { status: "served", isRead: true })} className="flex items-center gap-1 text-xs font-bold bg-emerald-500 text-white px-3 py-2 rounded-full"><Check size={14} /> Mark as Served</button>}
                       {b.status !== "new" && <button onClick={() => setBooking(b.id, { status: "new" })} className="text-xs font-bold bg-[#E6F0FF] text-[#1E40AF] px-3 py-2 rounded-full">Reopen as New</button>}
-                      <button onClick={() => delBooking(b.id)} className="flex items-center gap-1 text-xs font-bold bg-red-50 text-red-600 px-3 py-2 rounded-full"><Trash2 size={14} /> Delete</button>
                     </div>
                   </div>
                 ))}

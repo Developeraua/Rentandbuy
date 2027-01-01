@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import NotificationBell from "@/components/NotificationBell";
+import NotificationBell, { MenuNotificationButton } from "@/components/NotificationBell";
 import { useEffect, useRef, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import {
@@ -87,7 +87,7 @@ export default function Navbar() {
           </Link>
 
           <div className="flex items-center gap-2">
-            {user && user.role !== "super_admin" && <NotificationBell />}
+            {user?.role === "vendor" && <NotificationBell />}
             {user?.role === "super_admin" && (<Link href="/dashboard/admin/notifications" aria-label="Booking notifications" className="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-amber-100 hover:bg-amber-200 text-[20px] shrink-0">🔔{newCount > 0 && <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[11px] font-black min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center">{newCount}</span>}</Link>)}
             <span className="neon-rainbow-wrap hidden sm:inline-flex">
               <Link href="/booking" className="inline-flex items-center gap-1.5 bg-[#1E40AF] hover:bg-[#2563EB] text-white text-[16px] font-bold px-5 py-2.5 rounded-full transition">
@@ -173,7 +173,8 @@ export default function Navbar() {
                     <Link href={dashHref} onClick={() => setMenuOpen(false)} className="inline-flex items-center justify-center gap-2 bg-[#0F172A] hover:bg-[#1E3A8A] text-white font-bold text-[16px] px-5 py-3 rounded-full transition">
                       <LayoutDashboard size={18} /> {dashLabel}
                     </Link>
-                    <button type="button" onClick={signout} className="inline-flex items-center justify-center gap-2 bg-red-50 hover:bg-red-100 text-red-600 font-bold text-[16px] px-5 py-3 rounded-full transition">
+                    {user?.role === "vendor" && <MenuNotificationButton onNavigate={()=>setMenuOpen(false)} />}
+                <button type="button" onClick={signout} className="inline-flex items-center justify-center gap-2 bg-red-50 hover:bg-red-100 text-red-600 font-bold text-[16px] px-5 py-3 rounded-full transition">
                       <LogOut size={18} /> Sign Out
                     </button>
                   </div>

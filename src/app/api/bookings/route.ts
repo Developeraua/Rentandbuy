@@ -1,4 +1,4 @@
-import { db } from "@/db";
+﻿import { db } from "@/db";
 import { notifyAdmins } from "@/lib/notify";
 import { bookingRequests, users, payments } from "@/db/schema";
 import { eq, desc } from "drizzle-orm";
@@ -61,7 +61,6 @@ export async function PATCH(req: Request) {
   const patch: any = {};
   if (b.status) patch.status = b.status;
   if (b.isRead !== undefined) patch.isRead = !!b.isRead;
-  if (b.served !== undefined) { if (user.role !== "super_admin") return Response.json({ error: "Admin only" }, { status: 403 }); patch.served = !!b.served; patch.isRead = true; }
   const [row] = await db.update(bookingRequests).set(patch).where(eq(bookingRequests.id, Number(b.id))).returning();
   return Response.json({ request: row });
 }
@@ -69,9 +68,12 @@ export async function PATCH(req: Request) {
 export async function DELETE(req: Request) {
   // Booking removal: ACTIVE Super Admin / Vendor only.
   const user = await getCurrentUser();
+  if (user?.role === "vendor") return Response.json({ error: "Vendors cannot delete booking requests" }, { status: 403 });
   if (!user || !(user.role === "vendor" || user.role === "super_admin") || (user.role === "super_admin" && user.status !== "active"))
     return Response.json({ error: "Super Admin / Vendor only" }, { status: 403 });
   const id = Number(new URL(req.url).searchParams.get("id"));
   await db.delete(bookingRequests).where(eq(bookingRequests.id, id));
   return Response.json({ ok: true });
 }
+
+
